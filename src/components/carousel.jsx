@@ -71,7 +71,7 @@ export default function Carousel() {
             onMouseLeave={handleMouseLeave}
         >
             {/* Carousel wrapper */}
-            <div className="relative h-56 overflow-hidden rounded-xl md:h-96">
+            <div className="relative h-48 overflow-hidden rounded-xl md:h-88 sm:h-64">
                 {slides.map((slide, index) => (
                     <div
                         key={slide.id}

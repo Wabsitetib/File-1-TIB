@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function Card() {
+export default function CardProduct() {
     return (
         <div className="w-full max-w-sm bg-white border border-gray-200 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
             <span className="bg-[#ff0000] text-white text-xs font-bold uppercase m-4 px-2 rounded-full">Diskon</span>
