@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import Navbar from './components/navbar'
 import Footer from './components/footer'
-import Carousel from './components/carousel'
+import Beranda from './pages/beranda'
 function App() {
 
   return (
     <>
       <Navbar />
-      <Carousel />
+      <Beranda />
       <Footer />
     </>
   )
