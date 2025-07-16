@@ -18,6 +18,7 @@ export default function MostBuyCard({ title, description, imageSrc, href, price,
                 <p className="mb-3 font-normal text-gray-700 text-sm line-clamp-2">
                     {description || "Deskripsi produk yang singkat dan informatif untuk memberikan gambaran tentang produk."}
                 </p>
+                <span className="text-xs text-gray-500">Harga Mulai</span>
                 {price && (
                     <div className="flex items-center justify-between gap-2">
                         <span className="text-md font-bold text-[#ff0000]">{price}</span>
