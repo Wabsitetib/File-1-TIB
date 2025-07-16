@@ -21,9 +21,15 @@ export default function Navbar() {
             }
             if (categoriesRef.current && !categoriesRef.current.contains(event.target)) {
                 setIsCategoriesOpen(false);
+                if (categoriesTimer.current) {
+                    clearTimeout(categoriesTimer.current);
+                }
             }
             if (locationRef.current && !locationRef.current.contains(event.target)) {
                 setIsLocationOpen(false);
+                if (locationTimer.current) {
+                    clearTimeout(locationTimer.current);
+                }
             }
             if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target)) {
                 setIsMobileMenuOpen(false);
@@ -33,39 +39,58 @@ export default function Navbar() {
         document.addEventListener('mousedown', handleClickOutside);
         return () => {
             document.removeEventListener('mousedown', handleClickOutside);
+            if (categoriesTimer.current) {
+                clearTimeout(categoriesTimer.current);
+            }
+            if (locationTimer.current) {
+                clearTimeout(locationTimer.current);
+            }
         };
     }, []);
 
     // Handle dropdown hover behavior
+    let categoriesTimer = useRef(null);
+    let locationTimer = useRef(null);
+
     const handleCategoriesMouseEnter = () => {
+        if (categoriesTimer.current) {
+            clearTimeout(categoriesTimer.current);
+        }
         setIsCategoriesOpen(true);
     };
 
     const handleCategoriesMouseLeave = () => {
-        // Add delay to prevent immediate closing
-        setTimeout(() => {
+        categoriesTimer.current = setTimeout(() => {
             setIsCategoriesOpen(false);
-        }, 100);
+        }, 200);
     };
 
     const handleLocationMouseEnter = () => {
+        if (locationTimer.current) {
+            clearTimeout(locationTimer.current);
+        }
         setIsLocationOpen(true);
     };
 
     const handleLocationMouseLeave = () => {
-        // Add delay to prevent immediate closing
-        setTimeout(() => {
+        locationTimer.current = setTimeout(() => {
             setIsLocationOpen(false);
-        }, 100);
+        }, 200);
     };
 
     // Handle click toggle for dropdowns
-    const handleCategoriesClick = () => {
+    const handleCategoriesClick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         setIsCategoriesOpen(!isCategoriesOpen);
+        setIsLocationOpen(false); // Close location dropdown when categories is clicked
     };
 
-    const handleLocationClick = () => {
+    const handleLocationClick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         setIsLocationOpen(!isLocationOpen);
+        setIsCategoriesOpen(false); // Close categories dropdown when location is clicked
     };
 
     // Close dropdowns on escape key
@@ -77,6 +102,13 @@ export default function Navbar() {
                 setIsMobileMenuOpen(false);
                 setIsMobileCategoriesOpen(false);
                 setIsMobileLocationOpen(false);
+                // Clear timers
+                if (categoriesTimer.current) {
+                    clearTimeout(categoriesTimer.current);
+                }
+                if (locationTimer.current) {
+                    clearTimeout(locationTimer.current);
+                }
             }
         };
 
@@ -151,9 +183,13 @@ export default function Navbar() {
                                     
                                 </button>
 
-                                    <div className={`absolute top-full left-0 mt-1 w-56 bg-white rounded-lg shadow-xl border border-gray-200 z-50 transition-all duration-300 transform origin-top ${
-                                        isCategoriesOpen ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
-                                    }`}>
+                                    <div 
+                                        className={`absolute top-full left-0 mt-1 w-56 bg-white rounded-lg shadow-xl border border-gray-200 z-50 transition-all duration-300 transform origin-top ${
+                                            isCategoriesOpen ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
+                                        }`}
+                                        onMouseEnter={handleCategoriesMouseEnter}
+                                        onMouseLeave={handleCategoriesMouseLeave}
+                                    >
                                         <div className="py-2">
                                             <a href="#" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200 first:rounded-t-lg">Keramik</a>
                                             <a href="#" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200">Besi</a>
@@ -461,7 +497,10 @@ export default function Navbar() {
                                         
                                         <div className={`absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-[90vw] max-w-[900px] bg-white rounded-xl shadow-2xl border border-gray-100 z-50 transition-all duration-300 origin-top ${
                                             isLocationOpen ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
-                                        }`}>
+                                        }`}
+                                        onMouseEnter={handleLocationMouseEnter}
+                                        onMouseLeave={handleLocationMouseLeave}
+                                        >
                                             <div className="p-8 max-h-[600px] overflow-y-auto">
                                                 {/* Header */}
                                                 <div className="text-center mb-8">
