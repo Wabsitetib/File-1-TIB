@@ -19,9 +19,9 @@ export default function MostBuyCard({ title, description, imageSrc, href, price,
                     {description || "Deskripsi produk yang singkat dan informatif untuk memberikan gambaran tentang produk."}
                 </p>
                 {price && (
-                    <div className="flex items-center justify-between">
-                        <span className="text-lg font-bold text-[#ff0000]">{price}</span>
-                        <span className="text-xs text-gray-500 bg-[#ff0000]/10 px-2 py-1 rounded-full">Terlaris</span>
+                    <div className="flex items-center justify-between gap-2">
+                        <span className="text-md font-bold text-[#ff0000]">{price}</span>
+                        <span className="text-xs text-gray-500 bg-[#ff0000]/10 px-2 py-1 rounded-full ">Terlaris</span>
                     </div>
                 )}
             </div>
