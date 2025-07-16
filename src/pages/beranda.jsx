@@ -1,9 +1,9 @@
 import { useState } from "react";
-import Card from "../components/cardProduct";
 import Carousel from "../components/carousel";
 import CatalogueItem from "../components/catalogueItem";
 import SuggestCard from "../components/suggestCard";
 import MostBuyCard from "../components/mostBuyCard";
+import NewestProduct from "../components/newestProduct";
 import pipe from "../assets/pipe.png";
 
 export default function Beranda() {
@@ -162,6 +162,7 @@ export default function Beranda() {
                     </div>
                 )}
             </div>
+            <NewestProduct />
         </main>
     );
 }

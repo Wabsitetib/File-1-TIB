@@ -2,7 +2,7 @@ import React from 'react';
 
 export default function CardProduct() {
     return (
-        <div className="w-full max-w-sm bg-white border border-gray-200 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
+        <div className="w-full max-w-sm bg-white border border-gray-200 rounded-lg shadow-lg hover:shadow-xl hover:scale-105 hover:-translate-y-1 transition-all duration-300 m-4">
             <span className="bg-[#ff0000] text-white text-xs font-bold uppercase m-4 px-2 rounded-full">Diskon</span>
             <a href="#" className="block">
                 <img className="p-8 rounded-t-lg w-full h-48 object-contain" src="https://www.turenindahbangunan.com/wp-content/uploads/1970/01/bata-merah.jpeg" alt="product image" />
