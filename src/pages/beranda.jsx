@@ -65,7 +65,6 @@ export default function Beranda() {
         },
     ];
 
-    // Show limited items on mobile and tablet, all items on desktop
     const categoriesToShow = showAllCategories ? categories : categories;
     const productsToShow = showAllProducts ? featuredProducts : featuredProducts;
     const bestsellersToShow = showAllBestsellers ? bestsellerProducts : bestsellerProducts;
@@ -73,7 +72,6 @@ export default function Beranda() {
         <main className="w-[95%] flex flex-col items-center justify-center mx-auto my-4">
             <Carousel />
             
-            {/* Kategori Produk */}
             <div className="w-full max-w-7xl mx-auto my-8">
                 <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Kategori Produk</h2>
                 <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-2 md:gap-4">
@@ -90,7 +88,6 @@ export default function Beranda() {
                         </div>
                     ))}
                 </div>
-                {/* Show more button for categories on mobile and tablet */}
                 {!showAllCategories && categories.length > 6 && (
                     <div className="lg:hidden text-center mt-4">
                         <button
@@ -103,7 +100,6 @@ export default function Beranda() {
                 )}
             </div>
 
-            {/* Produk Unggulan */}
             <div className="w-full max-w-7xl mx-auto my-8">
                 <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Produk Unggulan</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
@@ -120,7 +116,6 @@ export default function Beranda() {
                         </div>
                     ))}
                 </div>
-                {/* Show more button for products on mobile and tablet */}
                 {!showAllProducts && featuredProducts.length > 3 && (
                     <div className="lg:hidden text-center mt-4">
                         <button
@@ -133,7 +128,6 @@ export default function Beranda() {
                 )}
             </div>
 
-            {/* Produk Terlaris */}
             <div className="w-full max-w-7xl mx-auto my-8">
                 <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Produk Terlaris</h2>
                 <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -151,7 +145,6 @@ export default function Beranda() {
                         </div>
                     ))}
                 </div>
-                {/* Show more button for bestsellers on mobile and tablet */}
                 {!showAllBestsellers && bestsellerProducts.length > 2 && (
                     <div className="lg:hidden text-center mt-4">
                         <button

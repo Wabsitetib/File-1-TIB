@@ -11,12 +11,10 @@ export default function Navbar() {
     const categoriesRef = useRef(null);
     const locationRef = useRef(null);
     const mobileMenuRef = useRef(null);
-    const mobileToggleRef = useRef(null);  // Ref for hamburger toggle button
+    const mobileToggleRef = useRef(null);
 
-    // Close dropdowns when clicking outside
     useEffect(() => {
         const handleClickOutside = (event) => {
-            // Ignore clicks on hamburger toggle button
             if (mobileToggleRef.current && mobileToggleRef.current.contains(event.target)) {
                 return;
             }
@@ -49,7 +47,6 @@ export default function Navbar() {
         };
     }, []);
 
-    // Handle dropdown hover behavior
     let categoriesTimer = useRef(null);
     let locationTimer = useRef(null);
 
@@ -79,22 +76,20 @@ export default function Navbar() {
         }, 200);
     };
 
-    // Handle click toggle for dropdowns
     const handleCategoriesClick = (e) => {
         e.preventDefault();
         e.stopPropagation();
         setIsCategoriesOpen(!isCategoriesOpen);
-        setIsLocationOpen(false); // Close location dropdown when categories is clicked
+        setIsLocationOpen(false);
     };
 
     const handleLocationClick = (e) => {
         e.preventDefault();
         e.stopPropagation();
         setIsLocationOpen(!isLocationOpen);
-        setIsCategoriesOpen(false); // Close categories dropdown when location is clicked
+        setIsCategoriesOpen(false);
     };
 
-    // Close dropdowns on escape key
     useEffect(() => {
         const handleEscapeKey = (event) => {
             if (event.key === 'Escape') {
@@ -103,7 +98,6 @@ export default function Navbar() {
                 setIsMobileMenuOpen(false);
                 setIsMobileCategoriesOpen(false);
                 setIsMobileLocationOpen(false);
-                // Clear timers
                 if (categoriesTimer.current) {
                     clearTimeout(categoriesTimer.current);
                 }
@@ -137,12 +131,9 @@ export default function Navbar() {
 
     return (
         <header className="bg-white shadow-lg sticky top-0 z-50">
-            {/* Top Navigation Bar */}
             <nav className="bg-white border-b border-gray-100 shadow-sm ">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    {/* Main Header Content */}
                     <div className="flex items-center justify-between h-16 lg:h-20">
-                        {/* Logo & Brand Section */}
                         <div className="flex items-center space-x-6">
                             <Link 
                                 to="/" 
@@ -157,7 +148,6 @@ export default function Navbar() {
                                 />
                             </Link>
 
-                            {/* Categories Dropdown - Desktop Only */}
                             <div 
                                 className="relative hidden lg:block" 
                                 ref={categoriesRef}
@@ -200,7 +190,6 @@ export default function Navbar() {
                                 </div>
                             </div>
 
-                            {/* Search Section - Desktop & Tablet */}
                             <div className="hidden md:flex flex-1 max-w-3xl mx-6 lg:mx-10">
                                 <div className="relative w-full">
                                     <form onSubmit={handleSearchSubmit} className="relative group">
@@ -228,9 +217,7 @@ export default function Navbar() {
                                 </div>
                             </div>
 
-                            {/* Contact & Menu Section */}
                             <div className="flex items-center space-x-3 lg:space-x-4">
-                                {/* WhatsApp Contact Button */}
                                 <a 
                                     href="https://wa.me/+6281252462983?text=Halo%20Turen%20Indah%20Bangunan%2C%20saya%20ingin%20bertanya%20tentang%20produk%20Anda"
                                     target="_blank" 
@@ -254,7 +241,6 @@ export default function Navbar() {
                                     </div>
                                 </a>
 
-                                {/* Mobile Menu Button */}
                                 <button
                                     ref={mobileToggleRef}
                                     className="md:hidden bg-gray-100 text-gray-700 p-3 rounded-xl hover:bg-gray-200 transition-all duration-300 border border-gray-200 shadow-sm"
@@ -272,7 +258,6 @@ export default function Navbar() {
                             </div>
                         </div>
 
-                    {/* Mobile Search Bar */}
                     <div className="md:hidden px-4 pb-6">
                         <form onSubmit={handleSearchSubmit} className="relative">
                             <input 
@@ -300,11 +285,9 @@ export default function Navbar() {
                     </div>
                 </nav>
 
-                {/* Mobile Menu */}
                 {isMobileMenuOpen && (
                 <div className="md:hidden bg-white border-b border-gray-200 shadow-lg" ref={mobileMenuRef}>
                     <div className="px-4 py-4 space-y-3">
-                            {/* Mobile Categories */}
                             <div>
                                 <button 
                                     className="flex items-center justify-between w-full p-3 text-left text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] rounded-lg transition-colors duration-200"
@@ -338,7 +321,6 @@ export default function Navbar() {
                                 Blog
                             </a>
                             
-                            {/* Mobile Location Dropdown */}
                             <div>
                                 <button 
                                     className="flex items-center justify-between w-full p-3 text-left text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] rounded-lg transition-colors duration-200"
@@ -352,7 +334,6 @@ export default function Navbar() {
                                 
                                 {isMobileLocationOpen && (
                                     <div className="mt-3 pl-0 max-h-96 overflow-y-auto bg-gray-50 rounded-lg p-4">
-                                        {/* TIB Section */}
                                         <div className="mb-6">
                                             <div className="flex items-center mb-3">
                                                 <div className="w-6 h-6 bg-[#ff0000] rounded-full flex items-center justify-center mr-3">
@@ -405,7 +386,6 @@ export default function Navbar() {
                                             </div>
                                         </div>
                                         
-                                        {/* Jaya Raya Section */}
                                         <div>
                                             <div className="flex items-center mb-3">
                                                 <div className="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center mr-3">
@@ -449,7 +429,6 @@ export default function Navbar() {
                     </div>
                 )}
 
-                {/* Desktop Secondary Navigation */}
                 <nav className="hidden md:block bg-gradient-to-r from-[#ff0000] to-[#ff0000] border-b border-[#ff0000]">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="flex items-center justify-center h-14 lg:h-16">
@@ -507,13 +486,11 @@ export default function Navbar() {
                                         onMouseLeave={handleLocationMouseLeave}
                                         >
                                             <div className="p-8 max-h-[600px] overflow-y-auto">
-                                                {/* Header */}
                                                 <div className="text-center mb-8">
                                                     <h3 className="text-2xl font-bold text-gray-900 mb-2">Lokasi Toko Kami</h3>
                                                     <p className="text-gray-600">Pilih lokasi terdekat dengan Anda</p>
                                                 </div>
 
-                                                {/* Turen Indah Bangunan Section */}
                                                 <div className="mb-10">
                                                     <div className="flex items-center mb-6">
                                                         <div className="w-8 h-8 bg-[#ff0000] rounded-full flex items-center justify-center mr-4">
@@ -566,7 +543,6 @@ export default function Navbar() {
                                                     </div>
                                                 </div>
                                                 
-                                                {/* Jaya Raya Section */}
                                                 <div>
                                                     <div className="flex items-center mb-6">
                                                         <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center mr-4">
