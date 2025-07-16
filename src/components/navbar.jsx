@@ -188,12 +188,13 @@ export default function Navbar() {
                                         onMouseLeave={handleCategoriesMouseLeave}
                                     >
                                         <div className="py-2">
-                                            <a href="#" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200 first:rounded-t-lg">Keramik</a>
-                                            <a href="#" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200">Besi</a>
-                                            <a href="#" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200">Semen</a>
-                                            <a href="#" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200">Hebel</a>
-                                            <a href="#" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200">Bata</a>
-                                            <a href="#" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200 last:rounded-b-lg">Pasir</a>
+                                            <Link to="/kategori" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200 first:rounded-t-lg font-medium border-b border-gray-100">Lihat Semua Kategori</Link>
+                                            <Link to="/kategori/keramik" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200">Keramik</Link>
+                                            <Link to="/kategori/besi" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200">Besi</Link>
+                                            <Link to="/kategori/semen" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200">Semen</Link>
+                                            <Link to="/kategori/hebel" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200">Hebel</Link>
+                                            <Link to="/kategori/bata" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200">Bata</Link>
+                                            <Link to="/kategori/pasir" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200 last:rounded-b-lg">Pasir</Link>
                                         </div>
                                     </div>
                                 </div>
@@ -316,12 +317,13 @@ export default function Navbar() {
                                 </button>
                                 {isMobileCategoriesOpen && (
                                     <div className="mt-2 pl-4 space-y-2">
-                                        <a href="#" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Keramik</a>
-                                        <a href="#" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Besi</a>
-                                        <a href="#" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Semen</a>
-                                        <a href="#" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Hebel</a>
-                                        <a href="#" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Bata</a>
-                                        <a href="#" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Pasir</a>
+                                        <Link to="/kategori" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200 font-medium">Lihat Semua Kategori</Link>
+                                        <Link to="/kategori/keramik" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Keramik</Link>
+                                        <Link to="/kategori/besi" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Besi</Link>
+                                        <Link to="/kategori/semen" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Semen</Link>
+                                        <Link to="/kategori/hebel" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Hebel</Link>
+                                        <Link to="/kategori/bata" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Bata</Link>
+                                        <Link to="/kategori/pasir" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Pasir</Link>
                                     </div>
                                 )}
                             </div>
@@ -456,6 +458,12 @@ export default function Navbar() {
                                     <li>
                                         <Link to="/" className="group relative text-white hover:text-[#f6dc64] transition-all duration-300 font-medium py-2">
                                             <span>Beranda</span>
+                                            <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#f6dc64] group-hover:w-full transition-all duration-300"></div>
+                                        </Link>
+                                    </li>
+                                    <li>
+                                        <Link to="/kategori" className="group relative text-white hover:text-[#f6dc64] transition-all duration-300 font-medium py-2">
+                                            <span>Kategori</span>
                                             <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#f6dc64] group-hover:w-full transition-all duration-300"></div>
                                         </Link>
                                     </li>

@@ -5,7 +5,6 @@ import pipe from "../assets/pipe.png";
 
 export default function Category() {
     const [showAllCategories, setShowAllCategories] = useState(false);
-
     const categories = [
         { title: "Besi", iconSrc: pipe, categorySlug: "besi" },
         { title: "Semen", iconSrc: pipe, categorySlug: "semen" },
@@ -17,15 +16,14 @@ export default function Category() {
     ];
 
     return (
-        <div className="w-full max-w-7xl mx-auto px-4 py-8">
+        <div className="w-full max-w-7xl mx-auto px-4 py-8 mb-8">
             <Breadcrumb
                 items={[
                     { name: "Kategori" }
                 ]}
             />
             <div className="mt-8">
-                <h1 className="text-4xl font-bold text-gray-800 mb-8">Semua Kategori Produk</h1>
-                
+                <h1 className="text-4xl font-bold text-gray-800 mb-8">Semua Kategori Produk</h1>                
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6 md:gap-8">
                     {categories.map(({ title, iconSrc, categorySlug }, index) => (
                         <div key={index}>
