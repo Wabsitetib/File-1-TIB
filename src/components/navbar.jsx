@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Navbar() {
     const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
@@ -143,8 +144,8 @@ export default function Navbar() {
                     <div className="flex items-center justify-between h-16 lg:h-20">
                         {/* Logo & Brand Section */}
                         <div className="flex items-center space-x-6">
-                            <a 
-                                href="https://www.turenindahbangunan.com/" 
+                            <Link 
+                                to="/" 
                                 aria-label="Turen Indah Bangunan Homepage"
                                 className="flex-shrink-0 group"
                             >
@@ -154,7 +155,7 @@ export default function Navbar() {
                                     loading="lazy"
                                     className="h-10 w-auto lg:h-14 transition-transform duration-300 group-hover:scale-105"
                                 />
-                            </a>
+                            </Link>
 
                             {/* Categories Dropdown - Desktop Only */}
                             <div 
@@ -328,10 +329,10 @@ export default function Navbar() {
                                     </div>
                                 )}
                             </div>
-                            
-                            <a href="https://www.turenindahbangunan.com/" className="block p-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] rounded-lg transition-colors duration-200 font-medium">
+
+                            <Link to="/" className="block p-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] rounded-lg transition-colors duration-200 font-medium">
                                 Beranda
-                            </a>
+                            </Link>
                             <a href="https://www.turenindahbangunan.com/jual-material-beton-di-malang/" className="block p-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] rounded-lg transition-colors duration-200 font-medium">
                                 Promo
                             </a>
@@ -457,10 +458,10 @@ export default function Navbar() {
                             <div className="flex items-center space-x-10">
                                 <ul className="flex items-center space-x-8">
                                     <li>
-                                        <a href="https://www.turenindahbangunan.com/" className="group relative text-white hover:text-[#f6dc64] transition-all duration-300 font-medium py-2">
+                                        <Link to="/" className="group relative text-white hover:text-[#f6dc64] transition-all duration-300 font-medium py-2">
                                             <span>Beranda</span>
                                             <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#f6dc64] group-hover:w-full transition-all duration-300"></div>
-                                        </a>
+                                        </Link>
                                     </li>
                                     <li>
                                         <a href="https://www.turenindahbangunan.com/jual-material-beton-di-malang/" className="group relative text-white hover:text-[#f6dc64] transition-all duration-300 font-medium py-2">
