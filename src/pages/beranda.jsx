@@ -65,10 +65,10 @@ export default function Beranda() {
         },
     ];
 
-    // Show limited items on mobile and tablet
-    const categoriesToShow = showAllCategories ? categories : categories.slice(0, 6);
-    const productsToShow = showAllProducts ? featuredProducts : featuredProducts.slice(0, 3);
-    const bestsellersToShow = showAllBestsellers ? bestsellerProducts : bestsellerProducts.slice(0, 2);
+    // Show limited items on mobile and tablet, all items on desktop
+    const categoriesToShow = showAllCategories ? categories : categories;
+    const productsToShow = showAllProducts ? featuredProducts : featuredProducts;
+    const bestsellersToShow = showAllBestsellers ? bestsellerProducts : bestsellerProducts;
     return (
         <main className="w-[95%] flex flex-col items-center justify-center mx-auto my-4">
             <Carousel />
@@ -77,8 +77,13 @@ export default function Beranda() {
             <div className="w-full max-w-7xl mx-auto my-8">
                 <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Kategori Produk</h2>
                 <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-2 md:gap-4">
-                    {categoriesToShow.map(({ title, iconSrc }, index) => (
-                        <CatalogueItem key={index} title={title} iconSrc={iconSrc} />
+                    {categories.map(({ title, iconSrc }, index) => (
+                        <CatalogueItem 
+                            key={index} 
+                            title={title} 
+                            iconSrc={iconSrc}
+                            className={`${index >= 6 && !showAllCategories ? 'hidden lg:block' : ''}`}
+                        />
                     ))}
                 </div>
                 {/* Show more button for categories on mobile and tablet */}
@@ -98,17 +103,21 @@ export default function Beranda() {
             <div className="w-full max-w-7xl mx-auto my-8">
                 <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Produk Unggulan</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
-                    {productsToShow.map(({ title, description, imageSrc }, index) => (
-                        <SuggestCard
+                    {featuredProducts.map(({ title, description, imageSrc }, index) => (
+                        <div 
                             key={index}
-                            title={title}
-                            description={description}
-                            imageSrc={imageSrc}
-                        />
+                            className={`${index >= 4 && !showAllProducts ? 'hidden lg:block' : ''}`}
+                        >
+                            <SuggestCard
+                                title={title}
+                                description={description}
+                                imageSrc={imageSrc}
+                            />
+                        </div>
                     ))}
                 </div>
                 {/* Show more button for products on mobile and tablet */}
-                {!showAllProducts && featuredProducts.length > 3 && (
+                {!showAllProducts && featuredProducts.length > 4 && (
                     <div className="lg:hidden text-center mt-4">
                         <button
                             onClick={() => setShowAllProducts(true)}
@@ -123,15 +132,19 @@ export default function Beranda() {
             {/* Produk Terlaris */}
             <div className="w-full max-w-7xl mx-auto my-8">
                 <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Produk Terlaris</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {bestsellersToShow.map(({ title, description, imageSrc, price }, index) => (
-                        <MostBuyCard
+                <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {bestsellerProducts.map(({ title, description, imageSrc, price }, index) => (
+                        <div 
                             key={index}
-                            title={title}
-                            description={description}
-                            imageSrc={imageSrc}
-                            price={price}
-                        />
+                            className={`${index >= 2 && !showAllBestsellers ? 'hidden lg:block' : ''}`}
+                        >
+                            <MostBuyCard
+                                title={title}
+                                description={description}
+                                imageSrc={imageSrc}
+                                price={price}
+                            />
+                        </div>
                     ))}
                 </div>
                 {/* Show more button for bestsellers on mobile and tablet */}
