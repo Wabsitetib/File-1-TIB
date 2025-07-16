@@ -39,7 +39,7 @@ export default function Carousel() {
         
         const interval = setInterval(() => {
             setCurrentSlide((prev) => (prev + 1) % slides.length);
-        }, 5000); // Change slide every 5 seconds
+        }, 3000); // Change slide every 5 seconds
 
         return () => clearInterval(interval);
     }, [isAutoPlaying, slides.length]);
