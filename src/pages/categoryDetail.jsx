@@ -17,7 +17,7 @@ export default function CategoryDetail() {
                 ]}
             />
             <div className="mt-8">
-                <h1 className="text-3xl font-bold text-gray-800">{categoryName}</h1>
+                <h1 className="text-4xl font-bold text-gray-800">{categoryName}</h1>
                 <p className="text-gray-600 mt-2">Menampilkan produk dalam kategori {categoryName}</p>
                 
                 <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

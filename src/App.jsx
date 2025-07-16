@@ -3,6 +3,7 @@ import Navbar from './components/navbar'
 import Footer from './components/footer'
 import Beranda from './pages/beranda'
 import ItemDetail from './pages/ItemDetail'
+import Category from './pages/category'
 import CategoryDetail from './pages/categoryDetail'
 
 function App() {
@@ -15,7 +16,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Beranda />} />
             <Route path="/beranda" element={<Beranda />} />
-            <Route path="/kategori" element={<div>Halaman Kategori (Coming Soon)</div>} />
+            <Route path="/kategori" element={<Category />} />
             <Route path="/kategori/:categorySlug" element={<CategoryDetail />} />
             <Route path="/produk/:productSlug" element={<ItemDetail />} />
             <Route path="/item-detail" element={<ItemDetail />} />
