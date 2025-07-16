@@ -72,17 +72,20 @@ export default function Footer() {
     };
 
     // Determine which categories to show based on screen size and state
-    const categoriesToShow = showAllCategories ? categories : categories.slice(0, 4);
+    const categoriesToShow = showAllCategories ? categories : categories;
 
     return (
         <footer className="bg-white text-gray-700 border-t border-gray-200 py-10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4 md:gap-6 lg:gap-8 mb-8">
-                    {categoriesToShow.map(({ title, items }) => {
+                    {categories.map(({ title, items }, categoryIndex) => {
                         const isExpanded = expandedCategories[title];
 
                         return (
-                            <div key={title}>
+                            <div 
+                                key={title}
+                                className={`${categoryIndex >= 4 && !showAllCategories ? 'hidden md:block' : ''}`}
+                            >
                                 <h4 className="text-sm font-semibold text-[#ff0000] uppercase mb-4 border-b-2 border-[#ff0000] inline-block">
                                     {title}
                                 </h4>

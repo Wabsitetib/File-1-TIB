@@ -78,12 +78,15 @@ export default function Beranda() {
                 <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Kategori Produk</h2>
                 <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-2 md:gap-4">
                     {categories.map(({ title, iconSrc }, index) => (
-                        <CatalogueItem 
-                            key={index} 
-                            title={title} 
-                            iconSrc={iconSrc}
+                        <div 
+                            key={index}
                             className={`${index >= 6 && !showAllCategories ? 'hidden lg:block' : ''}`}
-                        />
+                        >
+                            <CatalogueItem 
+                                title={title} 
+                                iconSrc={iconSrc}
+                            />
+                        </div>
                     ))}
                 </div>
                 {/* Show more button for categories on mobile and tablet */}
@@ -106,7 +109,7 @@ export default function Beranda() {
                     {featuredProducts.map(({ title, description, imageSrc }, index) => (
                         <div 
                             key={index}
-                            className={`${index >= 4 && !showAllProducts ? 'hidden lg:block' : ''}`}
+                            className={`${index >= 3 && !showAllProducts ? 'hidden lg:block' : ''}`}
                         >
                             <SuggestCard
                                 title={title}
@@ -117,7 +120,7 @@ export default function Beranda() {
                     ))}
                 </div>
                 {/* Show more button for products on mobile and tablet */}
-                {!showAllProducts && featuredProducts.length > 4 && (
+                {!showAllProducts && featuredProducts.length > 3 && (
                     <div className="lg:hidden text-center mt-4">
                         <button
                             onClick={() => setShowAllProducts(true)}
