@@ -16,7 +16,7 @@ function App() {
             <Route path="/" element={<Beranda />} />
             <Route path="/beranda" element={<Beranda />} />
             <Route path="/kategori" element={<div>Halaman Kategori (Coming Soon)</div>} />
-            <Route path="/kategori/:categorySlug" element={<div>Halaman Kategori Detail (Coming Soon)</div>} />
+            <Route path="/kategori/:categorySlug" element={<CategoryDetail />} />
             <Route path="/produk/:productSlug" element={<ItemDetail />} />
             <Route path="/item-detail" element={<ItemDetail />} />
             <Route path="/kategori-detail" element={<CategoryDetail />} />

@@ -12,13 +12,13 @@ export default function Beranda() {
     const [showAllBestsellers, setShowAllBestsellers] = useState(false);
 
     const categories = [
-        { title: "Besi", iconSrc: pipe },
-        { title: "Semen", iconSrc: pipe },
-        { title: "Keramik", iconSrc: pipe },
-        { title: "Hebel", iconSrc: pipe },
-        { title: "Bata", iconSrc: pipe },
-        { title: "Pasir", iconSrc: pipe },
-        { title: "Cat", iconSrc: pipe },
+        { title: "Besi", iconSrc: pipe, categorySlug: "besi" },
+        { title: "Semen", iconSrc: pipe, categorySlug: "semen" },
+        { title: "Keramik", iconSrc: pipe, categorySlug: "keramik" },
+        { title: "Hebel", iconSrc: pipe, categorySlug: "hebel" },
+        { title: "Bata", iconSrc: pipe, categorySlug: "bata" },
+        { title: "Pasir", iconSrc: pipe, categorySlug: "pasir" },
+        { title: "Cat", iconSrc: pipe, categorySlug: "cat" },
     ];
 
     const featuredProducts = [
@@ -77,7 +77,7 @@ export default function Beranda() {
             <div className="w-full max-w-7xl mx-auto my-8">
                 <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Kategori Produk</h2>
                 <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-2 md:gap-4">
-                    {categories.map(({ title, iconSrc }, index) => (
+                    {categories.map(({ title, iconSrc, categorySlug }, index) => (
                         <div 
                             key={index}
                             className={`${index >= 6 && !showAllCategories ? 'hidden lg:block' : ''}`}
@@ -85,6 +85,7 @@ export default function Beranda() {
                             <CatalogueItem 
                                 title={title} 
                                 iconSrc={iconSrc}
+                                categorySlug={categorySlug}
                             />
                         </div>
                     ))}
