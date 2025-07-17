@@ -441,12 +441,6 @@ export default function Navbar() {
                                         </Link>
                                     </li>
                                     <li>
-                                        <Link to="/kategori" className="group relative text-white hover:text-[#f6dc64] transition-all duration-300 font-medium py-2">
-                                            <span>Kategori</span>
-                                            <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#f6dc64] group-hover:w-full transition-all duration-300"></div>
-                                        </Link>
-                                    </li>
-                                    <li>
                                         <a href="https://www.turenindahbangunan.com/jual-material-beton-di-malang/" className="group relative text-white hover:text-[#f6dc64] transition-all duration-300 font-medium py-2">
                                             <span>Promo</span>
                                             <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#f6dc64] group-hover:w-full transition-all duration-300"></div>
