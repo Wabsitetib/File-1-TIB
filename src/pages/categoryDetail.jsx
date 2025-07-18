@@ -59,9 +59,9 @@ export default function CategoryDetail() {
                                         variant={{
                                             product_id: product.product_id,
                                             product_slug: product.product_slug,
-                                            product_name: product.product_name,
-                                            product_description: product.product_description,
-                                            product_price: product.product_price,
+                                            product_name: product.title,
+                                            product_description: product.description,
+                                            product_price: product.price,
                                             primary_image: product.primary_image,
                                             product_created_at: product.product_created_at,
                                             category_name: product.category_name,
