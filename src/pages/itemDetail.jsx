@@ -12,7 +12,6 @@ export default function ItemDetail() {
         ? categorySlug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
         : 'Kategori';
 
-    // Sample product data based on categorySlug and productSlug
     const getProductData = () => {
         const defaultProduct = {
             title: productName,
