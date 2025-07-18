@@ -1,48 +1,42 @@
 import React, { useState, useEffect } from 'react';
-
+import { supabase } from '../lib/supabaseClient';
 
 export default function Carousel() {
     const [currentSlide, setCurrentSlide] = useState(0);
     const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+    const [slides, setSlides] = useState([]);
 
-    const slides = [
-        {
-            id: 1,
-            image: 'https://www.turenindahbangunan.com/wp-content/uploads/2024/07/1-1.png',
-            alt: "Banner Turen Indah Bangunan 1"
-        },
-        {
-            id: 2,
-            image: 'https://www.turenindahbangunan.com/wp-content/uploads/2025/05/poster1-scaled.png',
-            alt: "Banner Turen Indah Bangunan 2"
-        },
-        {
-            id: 3,
-            image: 'https://www.turenindahbangunan.com/wp-content/uploads/2025/05/poster3-scaled.png',
-            alt: "Banner Turen Indah Bangunan 3"
-        },
-        {
-            id: 4,
-            image: 'https://www.turenindahbangunan.com/wp-content/uploads/2025/05/poster2-scaled.png',
-            alt: "Banner Turen Indah Bangunan 4"
-        },
-        {
-            id: 5,
-            image: 'https://www.turenindahbangunan.com/wp-content/uploads/2025/05/poster5-4-scaled.png',
-            alt: "Banner Turen Indah Bangunan 5"
-        }
-    ];
-
-    // Auto play functionality
     useEffect(() => {
-        if (!isAutoPlaying) return;
-        
+        const fetchSlides = async () => {
+            const { data, error } = await supabase
+                .from('carousel')
+                .select('id, image_url')
+                .order('created_at', { ascending: true });
+
+            if (!error && data) {
+                const formattedSlides = data.map((item) => ({
+                    id: item.id,
+                    image: item.image_url,
+                    alt: `Banner Turen Indah Bangunan`
+                }));
+                setSlides(formattedSlides);
+            } else {
+                console.error("Error fetching carousel data:", error);
+            }
+        };
+
+        fetchSlides();
+    }, []);
+
+    useEffect(() => {
+        if (!isAutoPlaying || slides.length === 0) return;
+
         const interval = setInterval(() => {
             setCurrentSlide((prev) => (prev + 1) % slides.length);
-        }, 3000); // Change slide every 5 seconds
+        }, 3000);
 
         return () => clearInterval(interval);
-    }, [isAutoPlaying, slides.length]);
+    }, [isAutoPlaying, slides]);
 
     const goToSlide = (index) => {
         setCurrentSlide(index);
@@ -63,6 +57,10 @@ export default function Carousel() {
     const handleMouseLeave = () => {
         setIsAutoPlaying(true);
     };
+
+    if (slides.length === 0) {
+        return <div className="text-center py-10">Loading carousel...</div>;
+    }
 
     return (
         <div 
@@ -116,7 +114,6 @@ export default function Carousel() {
                 <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:outline-none transition-colors duration-300">
                     <svg 
                         className="w-4 h-4 text-white" 
-                        aria-hidden="true" 
                         xmlns="http://www.w3.org/2000/svg" 
                         fill="none" 
                         viewBox="0 0 6 10"
@@ -129,7 +126,6 @@ export default function Carousel() {
                             d="M5 1 1 5l4 4"
                         />
                     </svg>
-                    <span className="sr-only">Previous</span>
                 </span>
             </button>
 
@@ -142,7 +138,6 @@ export default function Carousel() {
                 <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:outline-none transition-colors duration-300">
                     <svg 
                         className="w-4 h-4 text-white" 
-                        aria-hidden="true" 
                         xmlns="http://www.w3.org/2000/svg" 
                         fill="none" 
                         viewBox="0 0 6 10"
@@ -155,7 +150,6 @@ export default function Carousel() {
                             d="m1 9 4-4-4-4"
                         />
                     </svg>
-                    <span className="sr-only">Next</span>
                 </span>
             </button>
         </div>
