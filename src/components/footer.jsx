@@ -1,8 +1,46 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { supabase } from '../lib/supabaseClient';
 
 export default function Footer() {
     const [showAllCategories, setShowAllCategories] = useState(false);
     const [expandedCategories, setExpandedCategories] = useState({});
+    
+    // State untuk data kontak dari database
+    const [kontakData, setKontakData] = useState({
+        nomor_telepon: '',
+        email: '',
+        link_wa: ''
+    });
+    const [isLoadingKontak, setIsLoadingKontak] = useState(true);
+
+    // Fetch data kontak dari database
+    useEffect(() => {
+        const fetchKontak = async () => {
+            try {
+                const { data, error } = await supabase
+                    .from('kontak')
+                    .select('nomor_telepon, email, link_wa')
+                    .limit(1)
+                    .single();
+                
+                if (error) {
+                    console.error('Gagal mengambil data kontak:', error);
+                } else {
+                    setKontakData({
+                        nomor_telepon: data?.nomor_telepon || '',
+                        email: data?.email || '',
+                        link_wa: data?.link_wa || ''
+                    });
+                }
+            } catch (err) {
+                console.error('Exception fetching kontak:', err);
+            } finally {
+                setIsLoadingKontak(false);
+            }
+        };
+
+        fetchKontak();
+    }, []);
 
     const categories = [
         {
@@ -158,29 +196,37 @@ export default function Footer() {
 
                         <div>
                             <h4 className="text-sm font-semibold text-[#ff0000] mb-4">Hubungi Kami</h4>
-                            <div className="space-y-2">
-                                <div className="flex items-center space-x-2 text-sm">
-                                    <span className="w-4 h-4 bg-[#ff0000] rounded-full flex items-center justify-center text-white text-xs">📱</span>
-                                    <span>+62 812-3456-7890</span>
+                            {isLoadingKontak ? (
+                                <div className="space-y-2">
+                                    <div className="text-sm text-gray-400">Memuat kontak...</div>
                                 </div>
-                                <div className="flex items-center space-x-2 text-sm">
-                                    <span className="w-4 h-4 bg-[#ff0000] rounded-full flex items-center justify-center text-white text-xs">📞</span>
-                                    <span>(0341) 123-4567</span>
+                            ) : (
+                                <div className="space-y-2">
+                                    {kontakData.nomor_telepon && (
+                                        <div className="flex items-center space-x-2 text-sm">
+                                            <span className="w-4 h-4 bg-[#ff0000] rounded-full flex items-center justify-center text-white text-xs">📱</span>
+                                            <span>{kontakData.nomor_telepon}</span>
+                                        </div>
+                                    )}
+                                    {kontakData.email && (
+                                        <div className="flex items-center space-x-2 text-sm">
+                                            <span className="w-4 h-4 bg-[#ff0000] rounded-full flex items-center justify-center text-white text-xs">✉️</span>
+                                            <span>{kontakData.email}</span>
+                                        </div>
+                                    )}
                                 </div>
-                                <div className="flex items-center space-x-2 text-sm">
-                                    <span className="w-4 h-4 bg-[#ff0000] rounded-full flex items-center justify-center text-white text-xs">✉️</span>
-                                    <span>info@turenindahbangunan.com</span>
-                                </div>
-                            </div>
-                            <a
-                                href="https://wa.me/6281234567890"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-4 inline-flex items-center space-x-2 bg-green-500 hover:bg-green-700 text-white px-4 py-2 rounded-full text-sm transition-colors"
-                            >
-                                <span>💬</span>
-                                <span>WhatsApp Kami</span>
-                            </a>
+                            )}
+                            {kontakData.link_wa && (
+                                <a
+                                    href={kontakData.link_wa}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="mt-4 inline-flex items-center space-x-2 bg-green-500 hover:bg-green-700 text-white px-4 py-2 rounded-full text-sm transition-colors"
+                                >
+                                    <span>💬</span>
+                                    <span>WhatsApp Kami</span>
+                                </a>
+                            )}
                         </div>
 
                     </div>
