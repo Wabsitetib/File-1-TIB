@@ -1,19 +1,30 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Breadcrumb from "../components/breadcrumb";
 import CatalogueItem from "../components/catalogueItem";
-import pipe from "../assets/pipe.png";
+import { supabase } from '../lib/supabaseClient';
 
 export default function Category() {
+    const [kategori, setKategori] = useState([]);
     const [showAllCategories, setShowAllCategories] = useState(false);
-    const categories = [
-        { title: "Besi", iconSrc: pipe, categorySlug: "besi" },
-        { title: "Semen", iconSrc: pipe, categorySlug: "semen" },
-        { title: "Keramik", iconSrc: pipe, categorySlug: "keramik" },
-        { title: "Hebel", iconSrc: pipe, categorySlug: "hebel" },
-        { title: "Bata", iconSrc: pipe, categorySlug: "bata" },
-        { title: "Pasir", iconSrc: pipe, categorySlug: "pasir" },
-        { title: "Cat", iconSrc: pipe, categorySlug: "cat" },
-    ];
+
+    useEffect(() => {
+        const fetchKategori = async () => {
+            try {
+                const { data, error } = await supabase.from('kategori').select('*');
+
+                if (error) {
+                    console.error('Error fetching kategori:', error);
+                } else {
+                    setKategori(data || []);
+                }
+            } catch (err) {
+                console.error('Exception fetching kategori:', err);
+                setKategori([]);
+            }
+        };
+
+        fetchKategori();
+    }, []);
 
     return (
         <div className="w-full max-w-7xl mx-auto px-4 py-8 mb-8">
@@ -23,18 +34,23 @@ export default function Category() {
                 ]}
             />
             <div className="mt-8">
-                <h1 className="text-4xl font-bold text-gray-800 mb-8">Semua Kategori Produk</h1>                
+                <h1 className="text-4xl font-bold text-gray-800 mb-8">Semua Kategori Produk</h1>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6 md:gap-8">
-                    {categories.map(({ title, iconSrc, categorySlug }, index) => (
-                        <div key={index}>
-                            <CatalogueItem
-                                title={title}
-                                iconSrc={iconSrc}
-                                categorySlug={categorySlug}
-                                className="p-8 md:p-10 min-h-[140px] md:min-h-[160px]"
-                            />
+                    {kategori.length > 0 ? (
+                        kategori.map(({ nama, gambar, slug }, index) => (
+                            <div key={slug || index}>
+                                <CatalogueItem
+                                    title={nama}
+                                    iconSrc={gambar}
+                                    categorySlug={slug}
+                                />
+                            </div>
+                        ))
+                    ) : (
+                        <div className="col-span-full text-center py-8">
+                            <p className="text-gray-500">Memuat kategori...</p>
                         </div>
-                    ))}
+                    )}
                 </div>
             </div>
         </div>
