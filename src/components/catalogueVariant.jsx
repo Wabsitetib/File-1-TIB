@@ -9,7 +9,7 @@ export default function CatalogueVariant({ variant, categorySlug }) {
                 <img 
                     src={variant.primary_image || "https://via.placeholder.com/300x200/cccccc/666666?text=Product"} 
                     alt={variant.product_name || "Product Image"} 
-                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" 
+                    className="w-full h-66 object-cover group-hover:scale-105 transition-transform duration-300" 
                 />
                 {variant.product_created_at && isBaru(variant.product_created_at) && (
                     <span className="absolute top-2 left-2 bg-[#ff0000] text-white text-xs px-2 py-1 rounded-full">
