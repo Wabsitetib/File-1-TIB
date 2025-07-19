@@ -39,7 +39,7 @@ export default function Beranda() {
         const fetchUnggulan = async () => {
             const { data, error } = await supabase
                 .from("view_produk_detail")
-                .select("judul, deskripsi, stok, gambar, slug, category_name, category_slug")
+                .select("judul, deskripsi, stok, gambar, harga, slug, category_name, category_slug")
                 .order("stok", { ascending: false })
                 .limit(5);
 
@@ -146,16 +146,17 @@ export default function Beranda() {
             <div className="w-full max-w-7xl mx-auto my-8">
                 <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Produk Terlaris</h2>
                 <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {bestsellerProducts.map(({ title, description, imageSrc, price }, index) => (
+                    {unggulan.map(({judul, deskripsi, gambar, harga, slug, category_slug }, index) => (
                         <div
                             key={index}
                             className={`${index >= 2 && !showAllBestsellers ? 'hidden lg:block' : ''}`}
                         >
                             <MostBuyCard
-                                title={title}
-                                description={description}
-                                imageSrc={imageSrc}
-                                price={price}
+                                title={judul}
+                                description={deskripsi}
+                                imageSrc={gambar}
+                                price={harga}
+                                href={`/kategori/${category_slug}/${slug}`}
                             />
                         </div>
                     ))}
