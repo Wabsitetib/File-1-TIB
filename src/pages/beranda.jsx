@@ -53,29 +53,6 @@ export default function Beranda() {
         fetchUnggulan();
     }, []);
 
-
-    const bestsellerProducts = [
-        {
-            title: "Pipa PVC",
-            description: "Pipa Berkualitas",
-            imageSrc: "https://www.turenindahbangunan.com/wp-content/uploads/2024/10/Premium-Photo-_-Pvc-pipes.jpeg",
-            price: "Rp 100.000"
-        },
-        {
-            title: "Semen Portland",
-            description: "Semen Berkualitas",
-            imageSrc: "https://www.turenindahbangunan.com/wp-content/uploads/2024/10/Merdeka.jpg",
-            price: "Rp 150.000"
-        },
-        {
-            title: "Besi Beton",
-            description: "Besi Beton berkualitas",
-            imageSrc: "https://www.turenindahbangunan.com/wp-content/uploads/2025/01/BB.jpeg",
-            price: "Rp 200.000"
-        },
-    ];
-
-    const bestsellersToShow = showAllBestsellers ? bestsellerProducts : bestsellerProducts;
     return (
         <main className="w-[95%] flex flex-col items-center justify-center mx-auto my-4">
             <Carousel />
@@ -161,13 +138,13 @@ export default function Beranda() {
                         </div>
                     ))}
                 </div>
-                {!showAllBestsellers && bestsellerProducts.length > 2 && (
+                {!showAllBestsellers && unggulan.length > 2 && (
                     <div className="lg:hidden text-center mt-4">
                         <button
                             onClick={() => setShowAllBestsellers(true)}
                             className="bg-[#ff0000] hover:bg-red-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors"
                         >
-                            Lihat {bestsellerProducts.length - 2} Produk Lainnya
+                            Lihat {unggulan.length - 2} Produk Lainnya
                         </button>
                     </div>
                 )}
