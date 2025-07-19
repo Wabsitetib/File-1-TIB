@@ -9,7 +9,7 @@ export default function MostBuyCard({ title, description, imageSrc, href, price,
             {/* Gambar Produk */}
             <div className="w-full md:w-48 h-48 md:h-auto flex-shrink-0 bg-gray-100">
                 <img 
-                    className="w-full h-full object-cover" 
+                    className="w-60 h-full object-cover" 
                     src={imageSrc || "https://via.placeholder.com/192x192/f5f5f5/666666?text=Product"} 
                     alt={title || "Product image"}
                 />

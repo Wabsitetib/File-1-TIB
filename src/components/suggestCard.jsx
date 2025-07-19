@@ -3,7 +3,7 @@ export default function SuggestCard({ title, description, imageSrc, href, classN
         <div className={`h-full flex flex-col justify-between max-w-sm bg-white border border-gray-200 rounded-lg shadow-lg hover:shadow-xl hover:scale-105 hover:-translate-y-1 transition-all duration-300 ${className}`}>
             <a href={href || "#"} className="block">
                 <img 
-                    className="rounded-t-lg w-full h-48 object-cover" 
+                    className="rounded-t-lg w-full h-60 object-cover" 
                     src={imageSrc} 
                     alt={title} 
                 />
