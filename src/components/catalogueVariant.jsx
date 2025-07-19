@@ -23,7 +23,6 @@ export default function CatalogueVariant({ variant, categorySlug }) {
             <p className="text-gray-600 text-sm line-clamp-2 mb-3">
                 {variant.product_description || "Deskripsi produk akan ditampilkan di sini"}
             </p>
-            {/* Bagian bawah card selalu di bawah */}
             <div className="mt-auto flex flex-col gap-2">
                 {variant.product_price && (
                     <p className="text-lg font-bold text-[#ff0000]">
