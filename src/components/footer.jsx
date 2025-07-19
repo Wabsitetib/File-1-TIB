@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabaseClient';
 export default function Footer() {
     const [showAllCategories, setShowAllCategories] = useState(false);
     const [expandedCategories, setExpandedCategories] = useState({});
-    
+    const [categories, setCategories] = useState([]);
     // State untuk data kontak dari database
     const [kontakData, setKontakData] = useState({
         nomor_telepon: '',
@@ -22,7 +22,6 @@ export default function Footer() {
                     .select('nomor_telepon, email, link_wa')
                     .limit(1)
                     .single();
-                
                 if (error) {
                     console.error('Gagal mengambil data kontak:', error);
                 } else {
@@ -38,68 +37,38 @@ export default function Footer() {
                 setIsLoadingKontak(false);
             }
         };
-
         fetchKontak();
     }, []);
 
-    const categories = [
-        {
-            title: 'BESI, BAJA DAN ALUMUNIUM',
-            items: [
-                'BESI 6 SNI HK/BHS/SIS', 'BESI 8 SNI HK/BHS/SIS', 'BESI 10 SNI HK/BHS/SIS', 'BESI 12 SNI HK/BHS/SIS',
-                'KANAL C 0,75 X 80 KENCANA', 'KANAL C 0,75 SNI', 'KANAL C 75 X 75 KENCANA', 'HOLLOW 2 X 4 0,30 KENCANA',
-                'HOLLOW 2 X 4 X 0.3 (SNI)', 'HOLLOW 4 X 4 ( SNI )', 'HOLLOW 4 X 4 0,25 KENCANA', 'RENG GALVALUM 0,45 SNI',
-                'RENG GALVALUM 0.45 KENCANA'
-            ],
-        },
-        {
-            title: 'ATAP',
-            items: [
-                'SPANDEK 0,3 X 4M KENCANA', 'SPANDEK 0.3 X 5M KENCANA', 'SPANDEK 0.3 X 6M KENCANA', 'SPANDEK SNI 6M X 0,3',
-                'SPANDEK SNI 6M X 0.25', 'Alderon single RS putih dof 5M', 'Alderon single RS putih doff 4M', 'ASBES KERANG',
-                'ASBES RATA 100 X 200 ADIMAS', 'ASGEL 210 X 80 ADIMAS', 'ASGEL 240 X 80 ADIMAS', 'ASGEL 300 X 80 ADIMAS',
-                'GENTENG FLAT GARIS K2', 'GENTENG MULTIROOF PASIR MAROON', 'LIS PLAVON PVC ELEGANT 22', 'NOK WUWUNG PASIR MAROON',
-                'PLANK MOTIF 20 X 4M APLUS', 'PLANK POLOS 20 X 4M APLUS', 'PLAS GEL 300 X 0.8', 'SELICA BOARD 120 X 240 / INDOSTAR BOARD',
-                'SPANDEK PASIR MAROON 0.30 X 6 M', 'TALANG GALVALUM 60 X 0,2'
-            ],
-        },
-        {
-            title: 'SEMEN & LEM PEREKAT',
-            items: [
-                'SEMEN GRESIK 40', 'SEMEN MERDEKA 40', 'SEMEN PADANG', 'SEMEN PUTIH PANDA', 'SEMEN PUTIH TIGA RODA', 'SEMEN SINGA MERAH',
-                'SEMEN TIGA RODA', 'LEM BATA RINGAN BRICON', 'LEM BATA RINGAN APLUS', 'LEM BATA RINGAN DRYMIX', 'LEM LILIN B',
-                'LEM PVC TRUEGLUE 400GR', 'LEM PVC TRUEGLUE 60GR', 'LEM PVC TRUGLUE 400GR', 'LEM PVC TRUGLUE 50GR', 'LEM PVC TRUGLUE 60GR',
-                'LEM RAJAWALI PLAMIR 1 KG', 'PLAMIR TB BOYO 5KG'
-            ],
-        },
-        {
-            title: 'BETON',
-            items: [
-                'BATAKO 38 X 18 X 8', 'BATAKO 40X20X10 K2', 'BB 100/50', 'BB 20/100', 'BB 70/50', 'BB 80/50', 'KUSEN 30X150 ENGSEL',
-                'KUSEN 40X150 ENGSEL', 'KUSEN 40X70 ENGSEL', 'KUSEN 50X150 ENGSEL', 'KUSEN 70X200 ENGSEL', 'KUSEN 80X200', 'KUSEN 80X200 ENGSEL',
-                'Paving Block 6 cm (K225)', 'Paving Block 6 cm (K300)', 'Paving Block 6 cm (K350)', 'Paving Block 6 cm (K450)',
-                'PLESER 25 SERUT', 'ROSTER 15 X 30 PUTIHAN', 'ROSTER 15 X 40 PUTIHAN', 'ROSTER VENTALIS 3D', 'TUTUP 100', 'TUTUP 80', 'WUWUNG KOTAK / SEGITIGA'
-            ],
-        },
-        {
-            title: 'SANITARY',
-            items: [
-                'PINTU ALUMINIUM EDEN BAMBOO 3/4 PUTIH KIRI', 'PINTU KAMAR MANDI GALVALUM KIRI', 'PINTU PLATINUM COKLAT 3/4 MOTIF KIRI', 'PINTU PLATINUM PUTIH 1/2 MOTIF KIRI',
-                'PINTU PLATINUM PUTIH 3/4 MOTIF KIRI', 'PINTU PVC BIRU (PLATINUM)', 'PINTU PVC CREAM (PLATINUM)', 'PINTU PVC HIJAU (PLATINUM)', 'PINTU PVC PINK (PLATINUM)',
-                'PINTU PVC PUTIH (PLATINUM)', 'AFUR PVC ALINCO', 'BAK MANDI OVAL SUDUT + COVER', 'FILTER KINCIR AIR KRAN DAN BATU', 'KLOSET DUDUK AMERICAN STANDART',
-                'KLOSET DUDUK VOLK PUTIH C 509', 'KLOSET INA BIRU', 'KLOSET INA CREAM', 'KLOSET INA PUTIH', 'KLOSET MONOBLOCK VOLK SCILLA 680',
-                'KLOSET MONOBLOK VOLK 056A PUTIH', 'OTOMATIS TANDON PINGUIN', 'SHOWER BIDET DIVA', 'TANDON ADIVA 550L', 'WATER HEATER APOLLO APL56-6LED (KACA DIGITAL)'
-            ],
-        },
-        {
-            title: 'BATA',
-            items: ['BATA MERAH', 'BATA RINGAN BRICON', 'BATA RINGAN TOPCON', 'BATA RINGAN UTOMO / BLESCON'],
-        },
-        {
-            title: 'TRIPLEK',
-            items: ['TRIPLEK 15MM', 'TRIPLEK 4/8 12', 'TRIPLEK 4/8 18', 'TRIPLEK 4/8 6 MM', 'TRIPLEK 4/8 8', 'TRIPLEK 4/8 9'],
-        },
-    ];
+    // Fetch kategori dan produk dari view Supabase
+    useEffect(() => {
+        const fetchCategories = async () => {
+            const { data, error } = await supabase
+                .from('view_kategori_produk')
+                .select('kategori_id, kategori_nama, kategori_slug, produk_id, produk_judul, produk_slug');
+            if (error) {
+                console.error('Gagal mengambil kategori:', error);
+                return;
+            }
+            // Kelompokkan produk berdasarkan kategori
+            const grouped = {};
+            data.forEach(row => {
+                if (!grouped[row.kategori_nama]) grouped[row.kategori_nama] = [];
+                grouped[row.kategori_nama].push({
+                    produk_id: row.produk_id,
+                    produk_judul: row.produk_judul,
+                    produk_slug: row.produk_slug
+                });
+            });
+            // Format sesuai kebutuhan komponen
+            const categoriesFromDb = Object.entries(grouped).map(([title, items]) => ({
+                title,
+                items,
+            }));
+            setCategories(categoriesFromDb);
+        };
+        fetchCategories();
+    }, []);
 
     // Function to toggle category expansion on mobile
     const toggleCategory = (categoryTitle) => {
@@ -118,7 +87,6 @@ export default function Footer() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4 md:gap-6 lg:gap-8 mb-8">
                     {categories.map(({ title, items }, categoryIndex) => {
                         const isExpanded = expandedCategories[title];
-
                         return (
                             <div 
                                 key={title}
@@ -130,11 +98,11 @@ export default function Footer() {
                                 <ul className="space-y-2 text-sm">
                                     {items.map((item, index) => (
                                         <li
-                                            key={item}
+                                            key={item.produk_id}
                                             className={`${index >= 3 && !isExpanded ? 'hidden md:block' : ''}`}
                                         >
-                                            <a href="#" className="text-gray-500 hover:text-[#ff0000] transition-colors">
-                                                {item}
+                                            <a href={`/kategori/${item.kategori_slug}/${item.produk_slug}`} className="text-gray-500 hover:text-[#ff0000] transition-colors">
+                                                {item.produk_judul}
                                             </a>
                                         </li>
                                     ))}
