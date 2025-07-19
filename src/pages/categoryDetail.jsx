@@ -58,7 +58,7 @@ export default function CategoryDetail() {
                                         key={product.product_id}
                                         variant={{
                                             product_id: product.product_id,
-                                            product_slug: product.product_slug,
+                                            product_slug: product.slug,
                                             product_name: product.title,
                                             product_description: product.description,
                                             product_price: product.price,

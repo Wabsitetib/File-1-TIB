@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 
 export default function CatalogueVariant({ variant, categorySlug }) {
-    // Gunakan slug dari backend
     const detailUrl = `/kategori/${categorySlug}/${variant.product_slug}`;
 
     return (
