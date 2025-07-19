@@ -10,6 +10,7 @@ import { supabase } from '../lib/supabaseClient';
 export default function Beranda() {
     const [kategori, setKategori] = useState([]);
     const [showAllCategories, setShowAllCategories] = useState(false);
+    const [unggulan, setUnggulan] = useState([]);
 
     useEffect(() => {
         const fetchKategori = async () => {
@@ -34,35 +35,24 @@ export default function Beranda() {
     const [showAllProducts, setShowAllProducts] = useState(false);
     const [showAllBestsellers, setShowAllBestsellers] = useState(false);
 
+    useEffect(() => {
+        const fetchUnggulan = async () => {
+            const { data, error } = await supabase
+                .from("view_produk_detail")
+                .select("judul, deskripsi, stok, gambar, slug, category_name, category_slug")
+                .order("stok", { ascending: false })
+                .limit(5);
 
+            if (error) {
+                console.error("Gagal memuat produk unggulan:", error);
+            } else {
+                setUnggulan(data);
+            }
+        };
 
-    const featuredProducts = [
-        {
-            title: "Pipa PVC",
-            description: "Pipa Berkualitas",
-            imageSrc: "https://www.turenindahbangunan.com/wp-content/uploads/2024/10/Premium-Photo-_-Pvc-pipes.jpeg"
-        },
-        {
-            title: "Semen Portland",
-            description: "Semen Berkualitas",
-            imageSrc: "https://www.turenindahbangunan.com/wp-content/uploads/2024/10/Merdeka.jpg"
-        },
-        {
-            title: "Besi Beton",
-            description: "Besi Beton berkualitas",
-            imageSrc: "https://www.turenindahbangunan.com/wp-content/uploads/2025/01/BB.jpeg"
-        },
-        {
-            title: "Keramik Lantai",
-            description: "Keramik Lantai berkualitas",
-            imageSrc: "https://www.turenindahbangunan.com/wp-content/uploads/2024/10/Beton-Pflastersteine-auf-der-Terrasse-verlegen.jpeg"
-        },
-        {
-            title: "Keramik Lantai",
-            description: "Keramik Lantai berkualitas",
-            imageSrc: "https://www.turenindahbangunan.com/wp-content/uploads/2024/10/Beton-Pflastersteine-auf-der-Terrasse-verlegen.jpeg"
-        },
-    ];
+        fetchUnggulan();
+    }, []);
+
 
     const bestsellerProducts = [
         {
@@ -85,7 +75,6 @@ export default function Beranda() {
         },
     ];
 
-    const productsToShow = showAllProducts ? featuredProducts : featuredProducts;
     const bestsellersToShow = showAllBestsellers ? bestsellerProducts : bestsellerProducts;
     return (
         <main className="w-[95%] flex flex-col items-center justify-center mx-auto my-4">
@@ -128,26 +117,27 @@ export default function Beranda() {
             <div className="w-full max-w-7xl mx-auto my-8">
                 <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Produk Unggulan</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
-                    {featuredProducts.map(({ title, description, imageSrc }, index) => (
+                    {unggulan.map(({ judul, deskripsi, gambar, slug, category_slug }, index) => (
                         <div
                             key={index}
                             className={`${index >= 4 && !showAllProducts ? 'hidden lg:block' : ''}`}
                         >
                             <SuggestCard
-                                title={title}
-                                description={description}
-                                imageSrc={imageSrc}
+                                title={judul}
+                                description={deskripsi}
+                                imageSrc={gambar}
+                                href={`/kategori/${category_slug}/${slug}`}
                             />
                         </div>
                     ))}
                 </div>
-                {!showAllProducts && featuredProducts.length > 4 && (
+                {!showAllProducts && unggulan.length > 4 && (
                     <div className="lg:hidden text-center mt-4">
                         <button
                             onClick={() => setShowAllProducts(true)}
                             className="bg-[#ff0000] hover:bg-red-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors"
                         >
-                            Lihat {featuredProducts.length - 4} Produk Lainnya
+                            Lihat {unggulan.length - 4} Produk Lainnya
                         </button>
                     </div>
                 )}
