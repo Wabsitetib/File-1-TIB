@@ -57,6 +57,11 @@ export default function Beranda() {
             description: "Keramik Lantai berkualitas",
             imageSrc: "https://www.turenindahbangunan.com/wp-content/uploads/2024/10/Beton-Pflastersteine-auf-der-Terrasse-verlegen.jpeg"
         },
+        {
+            title: "Keramik Lantai",
+            description: "Keramik Lantai berkualitas",
+            imageSrc: "https://www.turenindahbangunan.com/wp-content/uploads/2024/10/Beton-Pflastersteine-auf-der-Terrasse-verlegen.jpeg"
+        },
     ];
 
     const bestsellerProducts = [
@@ -126,7 +131,7 @@ export default function Beranda() {
                     {featuredProducts.map(({ title, description, imageSrc }, index) => (
                         <div
                             key={index}
-                            className={`${index >= 3 && !showAllProducts ? 'hidden lg:block' : ''}`}
+                            className={`${index >= 4 && !showAllProducts ? 'hidden lg:block' : ''}`}
                         >
                             <SuggestCard
                                 title={title}
@@ -136,13 +141,13 @@ export default function Beranda() {
                         </div>
                     ))}
                 </div>
-                {!showAllProducts && featuredProducts.length > 3 && (
+                {!showAllProducts && featuredProducts.length > 4 && (
                     <div className="lg:hidden text-center mt-4">
                         <button
                             onClick={() => setShowAllProducts(true)}
                             className="bg-[#ff0000] hover:bg-red-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors"
                         >
-                            Lihat {featuredProducts.length - 3} Produk Lainnya
+                            Lihat {featuredProducts.length - 4} Produk Lainnya
                         </button>
                     </div>
                 )}
