@@ -4,7 +4,7 @@ export default function CatalogueVariant({ variant, categorySlug }) {
     const detailUrl = `/kategori/${categorySlug}/${variant.product_slug}`;
 
     return (
-        <div className="bg-white shadow-md rounded-lg p-4 hover:shadow-lg transition-shadow duration-300 group">
+        <div className="bg-white shadow-md rounded-lg p-4 hover:shadow-lg transition-shadow duration-300 group flex flex-col h-full">
             <div className="relative overflow-hidden rounded-md mb-4">
                 <img 
                     src={variant.primary_image || "https://via.placeholder.com/300x200/cccccc/666666?text=Product"} 
@@ -17,33 +17,29 @@ export default function CatalogueVariant({ variant, categorySlug }) {
                     </span>
                 )}
             </div>
-            
             <h2 className="text-xl font-semibold text-gray-800 group-hover:text-[#ff0000] transition-colors duration-300 mb-2">
                 {variant.product_name || "Nama Produk"}
             </h2>
-            
             <p className="text-gray-600 text-sm line-clamp-2 mb-3">
                 {variant.product_description || "Deskripsi produk akan ditampilkan di sini"}
             </p>
-            
-            {variant.product_price && (
-                <p className="text-lg font-bold text-[#ff0000] mb-3">
-                    Rp{Number(variant.product_price).toLocaleString("id-ID")}
-                </p>
-            )}
-            
-            <div className="flex items-center justify-between mb-4">
+            {/* Bagian bawah card selalu di bawah */}
+            <div className="mt-auto flex flex-col gap-2">
+                {variant.product_price && (
+                    <p className="text-lg font-bold text-[#ff0000]">
+                        Rp{Number(variant.product_price).toLocaleString("id-ID")}
+                    </p>
+                )}
                 <span className="text-sm text-gray-500">
                     {variant.category_name || "Kategori"}
                 </span>
+                <Link 
+                    to={detailUrl}
+                    className="w-full bg-[#ff0000] hover:bg-red-700 text-white text-center py-2 px-4 rounded-lg transition-colors duration-300 font-medium inline-block "
+                >
+                    Lihat Detail
+                </Link>
             </div>
-            
-            <Link 
-                to={detailUrl}
-                className="w-full bg-[#ff0000] hover:bg-red-700 text-white text-center py-2 px-4 rounded-lg transition-colors duration-300 font-medium inline-block"
-            >
-                Lihat Detail
-            </Link>
         </div>
     );
 }
