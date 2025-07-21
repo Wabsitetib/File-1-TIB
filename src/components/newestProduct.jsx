@@ -22,7 +22,7 @@ export default function NewestProduct() {
         fetchProduk();
     }, []);
 
-    const backgroundUrl = produkTerbaru[0]?.background_url || "https://www.turenindahbangunan.com/wp-content/uploads/2025/05/perbedaan.webp";
+    const backgroundUrl = produkTerbaru[0]?.background_url;
 
     return (
         <div className="w-full max-w-7xl mx-auto py-8">
