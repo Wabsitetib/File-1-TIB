@@ -9,9 +9,9 @@ export default function CardProduct({
     label = 'Diskon'
 }) {
     return (
-        <div className="w-full max-w-3xs bg-white border border-gray-200 rounded-lg shadow-lg hover:shadow-xl hover:scale-105 hover:-translate-y-1 transition-all duration-300 m-4 ">
+        <div className="w-full max-w-3xs bg-white border border-gray-200 rounded-lg shadow-lg hover:shadow-xl hover:scale-105 hover:-translate-y-1 transition-all duration-300 m-4 flex flex-col justify-between">
             {label && (
-                <span className="bg-[#ff0000] text-white text-xs font-bold uppercase m-4 px-2 rounded-full">
+                <span className="bg-[#ff0000] text-white text-xs font-bold uppercase mt-4 ml-4 px-2 rounded-full w-fit max-w-xs truncate">
                     {label}
                 </span>
             )}
@@ -28,9 +28,9 @@ export default function CardProduct({
                         {title}
                     </h5>
                         <span className="text-sm text-gray-500">{location}</span>
-                    <div className="flex gap-2">
+                    <div className="flex ">
                         <span className="text-xl font-bold text-gray-600 line-through decoration-red-500 decoration-2">
-                            Rp {price.toLocaleString('id-ID')*150/100} 
+                            Rp {(Math.round(price * 1.5)).toLocaleString('id-ID')} 
                         </span>
                         <span className="text-xl font-bold text-gray-900">
                             Rp {price.toLocaleString('id-ID')} 
