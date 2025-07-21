@@ -64,7 +64,7 @@ export default function Carousel() {
 
     return (
         <div 
-            className="relative w-full mt-4" 
+            className="relative w-full mt-2 sm:mt-0" 
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
         >
