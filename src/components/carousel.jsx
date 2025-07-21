@@ -69,7 +69,7 @@ export default function Carousel() {
             onMouseLeave={handleMouseLeave}
         >
             {/* Carousel wrapper */}
-            <div className="relative h-48 overflow-hidden rounded-xl md:h-88 sm:h-64">
+            <div className="relative h-56 sm:h-64 md:h-88 overflow-hidden rounded-xl">
                 {slides.map((slide, index) => (
                     <div
                         key={slide.id}
@@ -79,7 +79,7 @@ export default function Carousel() {
                     >
                         <img 
                             src={slide.image} 
-                            className="absolute block w-full h-full object-cover"
+                            className="block w-full h-full object-contain bg-white"
                             alt={slide.alt}
                         />
                     </div>
@@ -104,10 +104,10 @@ export default function Carousel() {
                 ))}
             </div>
 
-            {/* Slider controls */}
+            {/* Slider controls hanya tampil di sm ke atas */}
             <button
                 type="button"
-                className="absolute top-0 left-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
+                className="hidden sm:absolute sm:top-0 sm:left-0 sm:z-30 sm:flex sm:items-center sm:justify-center sm:h-full sm:px-4 sm:cursor-pointer group focus:outline-none"
                 onClick={goToPrevious}
                 aria-label="Previous slide"
             >
@@ -131,7 +131,7 @@ export default function Carousel() {
 
             <button
                 type="button"
-                className="absolute top-0 right-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
+                className="hidden sm:absolute sm:top-0 sm:right-0 sm:z-30 sm:flex sm:items-center sm:justify-center sm:h-full sm:px-4 sm:cursor-pointer group focus:outline-none"
                 onClick={goToNext}
                 aria-label="Next slide"
             >
