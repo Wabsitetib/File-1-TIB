@@ -2,9 +2,8 @@ import { useState, useEffect } from "react";
 import Carousel from "../components/carousel";
 import CatalogueItem from "../components/catalogueItem";
 import SuggestCard from "../components/suggestCard";
-import MostBuyCard from "../components/mostBuyCard";
+import MostBuyProducts from "../components/mostBuySection";
 import NewestProduct from "../components/newestProduct";
-import pipe from "../assets/pipe.png";
 import { supabase } from '../lib/supabaseClient';
 
 export default function Beranda() {
@@ -120,35 +119,7 @@ export default function Beranda() {
                 )}
             </div>
 
-            <div className="w-full max-w-7xl mx-auto my-8">
-                <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Produk Terlaris</h2>
-                <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {unggulan.map(({judul, deskripsi, gambar, harga, slug, category_slug }, index) => (
-                        <div
-                            key={index}
-                            className={`${index >= 2 && !showAllBestsellers ? 'hidden lg:block' : ''}`}
-                        >
-                            <MostBuyCard
-                                title={judul}
-                                description={deskripsi}
-                                imageSrc={gambar}
-                                price={harga}
-                                href={`/kategori/${category_slug}/${slug}`}
-                            />
-                        </div>
-                    ))}
-                </div>
-                {!showAllBestsellers && unggulan.length > 2 && (
-                    <div className="lg:hidden text-center mt-4">
-                        <button
-                            onClick={() => setShowAllBestsellers(true)}
-                            className="bg-[#ff0000] hover:bg-red-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors"
-                        >
-                            Lihat {unggulan.length - 2} Produk Lainnya
-                        </button>
-                    </div>
-                )}
-            </div>
+            <MostBuyProducts />
             <NewestProduct />
         </main>
     );
