@@ -249,7 +249,10 @@ export default function Navbar() {
                                     <div className="py-2">
                                         <Link to="/kategori" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200 first:rounded-t-lg font-medium border-b border-gray-100">Lihat Semua Kategori</Link>
                                         {loadingKategori ? (
-                                            <div className="px-4 py-3 text-gray-400 text-sm">Memuat...</div>
+                                            <div className="col-span-full flex flex-col items-center justify-center py-8">
+                                                <span className="inline-block w-10 h-10 mb-3 border-4 border-[#ff0000]/30 border-t-[#ff0000] rounded-full animate-spin"></span>
+                                                <p className="text-gray-500 text-base font-medium">Memuat kategori...</p>
+                                            </div>
                                         ) : (
                                             kategoriList.map((kategori, idx) => (
                                                 <Link
@@ -266,9 +269,9 @@ export default function Navbar() {
                             </div>
                         </div>
 
-                       <div className="flex-1 hidden md:block lg:block">
-                         <SearchForm />
-                       </div>
+                        <div className="flex-1 hidden md:block lg:block">
+                            <SearchForm />
+                        </div>
                         <div className="flex items-center space-x-3 lg:space-x-4">
                             {linkWa && (
                                 <a
@@ -337,7 +340,10 @@ export default function Navbar() {
                                 <div className="mt-2 pl-4 space-y-2">
                                     <Link to="/kategori" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200 font-medium">Lihat Semua Kategori</Link>
                                     {loadingKategori ? (
-                                        <div className="py-2 text-gray-400 text-sm">Memuat...</div>
+                                        <div className="col-span-full flex flex-col items-center justify-center py-8">
+                                            <span className="inline-block w-10 h-10 mb-3 border-4 border-[#ff0000]/30 border-t-[#ff0000] rounded-full animate-spin"></span>
+                                            <p className="text-gray-500 text-base font-medium">Memuat kategori...</p>
+                                        </div>
                                     ) : (
                                         kategoriList.map((kategori) => (
                                             <Link

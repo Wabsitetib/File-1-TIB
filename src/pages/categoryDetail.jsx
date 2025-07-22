@@ -46,7 +46,10 @@ export default function CategoryDetail() {
             <div className="mt-8">
                 <h1 className="text-4xl font-bold text-gray-800">{categoryName}</h1>
                 {loading ? (
-                    <p className="text-gray-500 mt-2">Memuat produk...</p>
+                    <div className="col-span-full flex flex-col items-center justify-center py-8">
+                        <span className="inline-block w-10 h-10 mb-3 border-4 border-[#ff0000]/30 border-t-[#ff0000] rounded-full animate-spin"></span>
+                        <p className="text-gray-500 text-base font-medium">Memuat kategori...</p>
+                    </div>
                 ) : (
                     <>
                         <p className="text-gray-600 mt-2">Menampilkan {categoryProducts.length} produk dalam kategori {categoryName}</p>

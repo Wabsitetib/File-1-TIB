@@ -59,12 +59,15 @@ export default function Carousel() {
     };
 
     if (slides.length === 0) {
-        return <div className="text-center py-10">Loading carousel...</div>;
+        return <div className="col-span-full flex flex-col items-center justify-center py-8">
+            <span className="inline-block w-10 h-10 mb-3 border-4 border-[#ff0000]/30 border-t-[#ff0000] rounded-full animate-spin"></span>
+            <p className="text-gray-500 text-base font-medium">Memuat kategori...</p>
+        </div>;
     }
 
     return (
-        <div 
-            className="relative w-full mt-2 sm:mt-0" 
+        <div
+            className="relative w-full mt-2 sm:mt-0"
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
         >
@@ -73,12 +76,11 @@ export default function Carousel() {
                 {slides.map((slide, index) => (
                     <div
                         key={slide.id}
-                        className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-                            index === currentSlide ? 'opacity-100' : 'opacity-0'
-                        }`}
+                        className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${index === currentSlide ? 'opacity-100' : 'opacity-0'
+                            }`}
                     >
-                        <img 
-                            src={slide.image} 
+                        <img
+                            src={slide.image}
                             className="block w-full h-full object-contain bg-white"
                             alt={slide.alt}
                         />
@@ -92,11 +94,10 @@ export default function Carousel() {
                     <button
                         key={index}
                         type="button"
-                        className={`w-3 h-3 rounded-full transition-colors duration-300 ${
-                            index === currentSlide 
-                                ? 'bg-white' 
+                        className={`w-3 h-3 rounded-full transition-colors duration-300 ${index === currentSlide
+                                ? 'bg-white'
                                 : 'bg-white/50 hover:bg-white/75'
-                        }`}
+                            }`}
                         aria-current={index === currentSlide}
                         aria-label={`Slide ${index + 1}`}
                         onClick={() => goToSlide(index)}
@@ -112,17 +113,17 @@ export default function Carousel() {
                 aria-label="Previous slide"
             >
                 <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:outline-none transition-colors duration-300">
-                    <svg 
-                        className="w-4 h-4 text-white" 
-                        xmlns="http://www.w3.org/2000/svg" 
-                        fill="none" 
+                    <svg
+                        className="w-4 h-4 text-white"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
                         viewBox="0 0 6 10"
                     >
-                        <path 
-                            stroke="currentColor" 
-                            strokeLinecap="round" 
-                            strokeLinejoin="round" 
-                            strokeWidth="2" 
+                        <path
+                            stroke="currentColor"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
                             d="M5 1 1 5l4 4"
                         />
                     </svg>
@@ -136,17 +137,17 @@ export default function Carousel() {
                 aria-label="Next slide"
             >
                 <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:outline-none transition-colors duration-300">
-                    <svg 
-                        className="w-4 h-4 text-white" 
-                        xmlns="http://www.w3.org/2000/svg" 
-                        fill="none" 
+                    <svg
+                        className="w-4 h-4 text-white"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
                         viewBox="0 0 6 10"
                     >
-                        <path 
-                            stroke="currentColor" 
-                            strokeLinecap="round" 
-                            strokeLinejoin="round" 
-                            strokeWidth="2" 
+                        <path
+                            stroke="currentColor"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
                             d="m1 9 4-4-4-4"
                         />
                     </svg>

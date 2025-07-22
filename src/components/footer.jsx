@@ -88,7 +88,7 @@ export default function Footer() {
                     {categories.map(({ title, items }, categoryIndex) => {
                         const isExpanded = expandedCategories[title];
                         return (
-                            <div 
+                            <div
                                 key={title}
                                 className={`${categoryIndex >= 4 && !showAllCategories ? 'hidden md:block' : ''}`}
                             >
@@ -165,8 +165,9 @@ export default function Footer() {
                         <div>
                             <h4 className="text-sm font-semibold text-[#ff0000] mb-4">Hubungi Kami</h4>
                             {isLoadingKontak ? (
-                                <div className="space-y-2">
-                                    <div className="text-sm text-gray-400">Memuat kontak...</div>
+                                <div className="col-span-full flex flex-col items-center justify-center py-8">
+                                    <span className="inline-block w-10 h-10 mb-3 border-4 border-[#ff0000]/30 border-t-[#ff0000] rounded-full animate-spin"></span>
+                                    <p className="text-gray-500 text-base font-medium">Memuat kategori...</p>
                                 </div>
                             ) : (
                                 <div className="space-y-2">
