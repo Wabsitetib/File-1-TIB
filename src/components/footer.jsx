@@ -201,7 +201,7 @@ export default function Footer() {
                 </div>
 
                 <div className="text-center text-xs text-gray-500 mt-8 pt-4 border-t border-gray-200">
-                    &copy; 2025 Turen Indah Bangunan. Semua hak cipta dilindungi. | Toko Bangunan Terpercaya di Turen, Malang
+                    &copy; 2025 Turen Indah Bangunan. Semua hak cipta dilindungi. | Toko Bangunan Terpercaya di Malang
                 </div>
             </div>
         </footer>
