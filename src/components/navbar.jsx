@@ -239,8 +239,9 @@ export default function Navbar() {
                             </div>
                         </div>
 
-                        <SearchForm />
-
+                       <div className="flex-1 hidden md:block lg:block">
+                         <SearchForm />
+                       </div>
                         <div className="flex items-center space-x-3 lg:space-x-4">
                             {linkWa && (
                                 <a
@@ -286,29 +287,8 @@ export default function Navbar() {
                         </div>
                     </div>
 
-                    <div className="md:hidden px-4 pb-6">
-                        <form onSubmit={handleSearchSubmit} className="relative">
-                            <input
-                                type="text"
-                                name="s"
-                                className="w-full pl-6 pr-16 py-4 border-2 border-gray-300 bg-white rounded-2xl focus:ring-2 focus:ring-[#ff0000] focus:border-[#ff0000] text-gray-900 placeholder-gray-500 text-base shadow-lg transition-all duration-300 hover:border-gray-400"
-                                placeholder="Cari produk bangunan..."
-                                required
-                            />
-                            <input type="hidden" name="post_type" value="product" />
-                            <button
-                                type="submit"
-                                className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white text-[#ff0000] hover:bg-[#ff0000]/10 p-3 rounded-xl transition-all duration-300 shadow-lg"
-                                aria-label="Search products"
-                            >
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M21 21L16.514 16.506M19 10.5C19 15.194 15.194 19 10.5 19S2 15.194 2 10.5 5.806 2 10.5 2 19 5.806 19 10.5Z"
-                                        stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"
-                                        strokeLinejoin="round" />
-                                </svg>
-                            </button>
-                        </form>
+                    <div className='md:hidden lg:hidden'>
+                        <SearchForm />
                     </div>
                 </div>
             </nav>

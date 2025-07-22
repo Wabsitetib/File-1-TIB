@@ -71,7 +71,7 @@ const SearchForm = () => {
 
   return (
     <div className="p-4 max-w-7xl mx-auto">
-      <div className="hidden md:flex flex-1 max-w-3xl mx-6 lg:mx-10 sticky top-4 z-50">
+      <div className="flex flex-1 max-w-3xl mx-6 lg:mx-10 sticky top-4 z-50">
         <div className="relative w-full">
           <div className="relative group">
             <input
