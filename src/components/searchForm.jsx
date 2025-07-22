@@ -107,6 +107,10 @@ const SearchForm = () => {
                   <Link
                     to={`/kategori/${item.kategori_slug}/${item.produk_slug}`}
                     className="flex items-center gap-4 p-4 hover:bg-gray-50 transition-colors"
+                    onClick={() => {
+                      setSearchTerm('');
+                      setResults([]);
+                    }}
                   >
                     {item.foto_url ? (
                       <img
