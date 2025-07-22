@@ -107,7 +107,7 @@ export default function Carousel() {
             {/* Slider controls hanya tampil di sm ke atas */}
             <button
                 type="button"
-                className="hidden sm:absolute sm:top-0 sm:left-0 sm:z-30 sm:flex sm:items-center sm:justify-center sm:h-full sm:px-4 sm:cursor-pointer group focus:outline-none"
+                className="hidden lg:left-4 sm:absolute sm:top-0 sm:left-0 sm:z-30 sm:flex sm:items-center sm:justify-center sm:h-full sm:px-4 sm:cursor-pointer group focus:outline-none"
                 onClick={goToPrevious}
                 aria-label="Previous slide"
             >
@@ -131,7 +131,7 @@ export default function Carousel() {
 
             <button
                 type="button"
-                className="hidden sm:absolute sm:top-0 sm:right-0 sm:z-30 sm:flex sm:items-center sm:justify-center sm:h-full sm:px-4 sm:cursor-pointer group focus:outline-none"
+                className="hidden lg:right-4 sm:absolute sm:top-0 sm:right-0 sm:z-30 sm:flex sm:items-center sm:justify-center sm:h-full sm:px-4 sm:cursor-pointer group focus:outline-none"
                 onClick={goToNext}
                 aria-label="Next slide"
             >
