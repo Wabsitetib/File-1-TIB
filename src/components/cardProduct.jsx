@@ -15,7 +15,7 @@ export default function CardProduct({
                     {label}
                 </span>
             )}
-            <a href={href} className="block p-2">
+            <a href={href} className="p-2 flex items-center justify-center">
                 <img
                     className="rounded-lg object-contain mt-1"
                     src={imageSrc}
