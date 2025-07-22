@@ -115,9 +115,8 @@ export default function ItemDetail() {
                   <button
                     key={index}
                     onClick={() => setMainImage(img)}
-                    className={`aspect-square overflow-hidden rounded-lg border-2 ${
-                      mainImage === img ? 'border-[#ff0000]' : 'border-transparent'
-                    } hover:border-[#ff0000] transition-colors`}
+                    className={`aspect-square overflow-hidden rounded-lg border-2 ${mainImage === img ? 'border-[#ff0000]' : 'border-transparent'
+                      } hover:border-[#ff0000] transition-colors`}
                   >
                     <img
                       src={img}
@@ -154,7 +153,9 @@ export default function ItemDetail() {
               </div>
               <div className="flex mt-4">
                 <a
-                  href="https://wa.me/6281252462983?text=Halo, saya ingin bertanya tentang produk ini"
+                  href={`https://wa.me/6281252462983?text=${encodeURIComponent(
+                    `Halo, selamat siang. Saya tertarik dengan produk ${product.judul || ''} yang ditawarkan oleh toko Anda. Boleh minta detail lengkapnya, seperti spesifikasi, harga, dan apakah barangnya masih tersedia? Terima kasih banyak sebelumnya.`
+                  )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 bg-[#ff0000] hover:bg-red-700 text-white text-center py-3 px-6 rounded-lg transition-colors duration-300 font-medium"
