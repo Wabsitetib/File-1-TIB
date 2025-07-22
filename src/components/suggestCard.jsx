@@ -8,7 +8,7 @@ export default function SuggestCard({ title, description, imageSrc, href, classN
                     alt={title} 
                 />
             </a>
-            <div className="p-5 flex flex-col flex-grow">
+            <div className="p-5 flex flex-col flex-grow justify-items-between">
                 <a href={href || "#"} className="block">
                     <h5 className="mb-2 text-lg md:text-xl font-bold tracking-tight text-gray-900 hover:text-[#ff0000] transition-colors duration-200">
                         {title}

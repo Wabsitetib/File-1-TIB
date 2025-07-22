@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import Carousel from "../components/carousel";
 import CatalogueItem from "../components/catalogueItem";
-import SuggestCard from "../components/suggestCard";
+import FeaturedSection from "../components/featuredSection";
 import MostBuyProducts from "../components/mostBuySection";
 import NewestProduct from "../components/newestProduct";
 import { supabase } from '../lib/supabaseClient';
@@ -90,35 +90,8 @@ export default function Beranda() {
                 )}
             </div>
 
-            <div className="w-full max-w-7xl mx-auto my-8">
-                <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Produk Unggulan</h2>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
-                    {unggulan.map(({ judul, deskripsi, gambar, slug, category_slug }, index) => (
-                        <div
-                            key={index}
-                            className={`${index >= 4 && !showAllProducts ? 'hidden lg:block' : ''}`}
-                        >
-                            <SuggestCard
-                                title={judul}
-                                description={deskripsi}
-                                imageSrc={gambar}
-                                href={`/kategori/${category_slug}/${slug}`}
-                            />
-                        </div>
-                    ))}
-                </div>
-                {!showAllProducts && unggulan.length > 4 && (
-                    <div className="lg:hidden text-center mt-4">
-                        <button
-                            onClick={() => setShowAllProducts(true)}
-                            className="bg-[#ff0000] hover:bg-red-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors"
-                        >
-                            Lihat {unggulan.length - 4} Produk Lainnya
-                        </button>
-                    </div>
-                )}
-            </div>
 
+            <FeaturedSection />
             <MostBuyProducts />
             <NewestProduct />
         </main>

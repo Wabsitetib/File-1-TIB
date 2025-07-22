@@ -58,7 +58,7 @@ const MostBuyProducts = () => {
             title={item.produk_judul}
             description={item.produk_deskripsi}
             imageSrc={item.foto_url}
-            href={`/product/${item.produk_slug}`}
+            href={`/kategori/${item.kategori_slug}/${item.produk_slug}`} 
             price={item.produk_harga}
             className="mb-4"
           />
