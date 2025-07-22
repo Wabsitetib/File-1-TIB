@@ -21,6 +21,26 @@ export default function Navbar() {
     const [isLoadingWa, setIsLoadingWa] = useState(true);
     const [phoneNumber, setPhoneNumber] = useState('');
 
+    // State untuk kategori dinamis
+    const [kategoriList, setKategoriList] = useState([]);
+    const [loadingKategori, setLoadingKategori] = useState(true);
+    // Fetch kategori dari view kategori_list
+    useEffect(() => {
+        const fetchKategori = async () => {
+            const { data, error } = await supabase
+                .from('kategori_list')
+                .select('*')
+                .order('nama', { ascending: true });
+            if (!error && data) {
+                setKategoriList(data);
+            } else {
+                setKategoriList([]);
+            }
+            setLoadingKategori(false);
+        };
+        fetchKategori();
+    }, []);
+
     useEffect(() => {
         const fetchKontak = async () => {
             try {
@@ -228,12 +248,19 @@ export default function Navbar() {
                                 >
                                     <div className="py-2">
                                         <Link to="/kategori" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200 first:rounded-t-lg font-medium border-b border-gray-100">Lihat Semua Kategori</Link>
-                                        <Link to="/kategori/keramik" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200">Keramik</Link>
-                                        <Link to="/kategori/besi" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200">Besi</Link>
-                                        <Link to="/kategori/semen" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200">Semen</Link>
-                                        <Link to="/kategori/hebel" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200">Hebel</Link>
-                                        <Link to="/kategori/bata" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200">Bata</Link>
-                                        <Link to="/kategori/pasir" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200 last:rounded-b-lg">Pasir</Link>
+                                        {loadingKategori ? (
+                                            <div className="px-4 py-3 text-gray-400 text-sm">Memuat...</div>
+                                        ) : (
+                                            kategoriList.map((kategori, idx) => (
+                                                <Link
+                                                    key={kategori.slug}
+                                                    to={`/kategori/${kategori.slug}`}
+                                                    className={`block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200${idx === kategoriList.length - 1 ? ' last:rounded-b-lg' : ''}`}
+                                                >
+                                                    {kategori.nama}
+                                                </Link>
+                                            ))
+                                        )}
                                     </div>
                                 </div>
                             </div>
@@ -309,12 +336,19 @@ export default function Navbar() {
                             {isMobileCategoriesOpen && (
                                 <div className="mt-2 pl-4 space-y-2">
                                     <Link to="/kategori" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200 font-medium">Lihat Semua Kategori</Link>
-                                    <Link to="/kategori/keramik" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Keramik</Link>
-                                    <Link to="/kategori/besi" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Besi</Link>
-                                    <Link to="/kategori/semen" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Semen</Link>
-                                    <Link to="/kategori/hebel" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Hebel</Link>
-                                    <Link to="/kategori/bata" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Bata</Link>
-                                    <Link to="/kategori/pasir" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200">Pasir</Link>
+                                    {loadingKategori ? (
+                                        <div className="py-2 text-gray-400 text-sm">Memuat...</div>
+                                    ) : (
+                                        kategoriList.map((kategori) => (
+                                            <Link
+                                                key={kategori.slug}
+                                                to={`/kategori/${kategori.slug}`}
+                                                className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200"
+                                            >
+                                                {kategori.nama}
+                                            </Link>
+                                        ))
+                                    )}
                                 </div>
                             )}
                         </div>
