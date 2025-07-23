@@ -69,42 +69,8 @@ export default function Beranda() {
 
     return (
         <main className="w-[95%] flex flex-col items-center justify-center mx-auto my-4">
-            <Carousel />
 
-            <div className="w-full max-w-7xl mx-auto my-8">
-                <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Kategori Sektor</h2>
-                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-2 md:gap-4">
-                    {sektorKategori.length > 0 ? (
-                        sektorKategori.map(({ nama, gambar, slug }, index) => (
-                            <div
-                                key={slug || index}
-                                className={`${index >= 6 && !showAllCategories ? 'hidden lg:block' : ''}`}
-                            >
-                                <SectorItem
-                                    title={nama}
-                                    iconSrc={gambar}
-                                    sectorSlug={slug}
-                                />
-                            </div>
-                        ))
-                    ) : (
-                        <div className="col-span-full flex flex-col items-center justify-center py-8">
-                            <span className="inline-block w-10 h-10 mb-3 border-4 border-[#ff0000]/30 border-t-[#ff0000] rounded-full animate-spin"></span>
-                            <p className="text-gray-500 text-base font-medium">memuat...</p>
-                        </div>
-                    )}
-                </div>
-                {!showAllCategories && sektorKategori.length > 6 && (
-                    <div className="lg:hidden text-center mt-4">
-                        <button
-                            onClick={() => setShowAllCategories(true)}
-                            className="bg-[#ff0000] hover:bg-red-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors"
-                        >
-                            Lihat Semua Kategori
-                        </button>
-                    </div>
-                )}
-            </div>
+            <Carousel />
 
             <div className="w-full max-w-7xl mx-auto my-8">
                 <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Kategori Produk</h2>
@@ -144,6 +110,42 @@ export default function Beranda() {
             <FeaturedSection />
             <MostBuyProducts />
             <NewestProduct />
+
+            <div className="w-full max-w-7xl mx-auto my-8">
+                <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Kategori Sektor</h2>
+                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-2 md:gap-4">
+                    {sektorKategori.length > 0 ? (
+                        sektorKategori.map(({ nama, gambar, slug }, index) => (
+                            <div
+                                key={slug || index}
+                                className={`${index >= 6 && !showAllCategories ? 'hidden lg:block' : ''}`}
+                            >
+                                <SectorItem
+                                    title={nama}
+                                    iconSrc={gambar}
+                                    sectorSlug={slug}
+                                />
+                            </div>
+                        ))
+                    ) : (
+                        <div className="col-span-full flex flex-col items-center justify-center py-8">
+                            <span className="inline-block w-10 h-10 mb-3 border-4 border-[#ff0000]/30 border-t-[#ff0000] rounded-full animate-spin"></span>
+                            <p className="text-gray-500 text-base font-medium">memuat...</p>
+                        </div>
+                    )}
+                </div>
+                {!showAllCategories && sektorKategori.length > 6 && (
+                    <div className="lg:hidden text-center mt-4">
+                        <button
+                            onClick={() => setShowAllCategories(true)}
+                            className="bg-[#ff0000] hover:bg-red-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors"
+                        >
+                            Lihat Semua Kategori
+                        </button>
+                    </div>
+                )}
+            </div>
+            
         </main>
     );
 }
