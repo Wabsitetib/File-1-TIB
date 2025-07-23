@@ -10,13 +10,14 @@ export default function Carousel() {
         const fetchSlides = async () => {
             const { data, error } = await supabase
                 .from('carousel')
-                .select('id, image_url')
+                .select('id, image_url, mobile_image_url')
                 .order('created_at', { ascending: true });
 
             if (!error && data) {
                 const formattedSlides = data.map((item) => ({
                     id: item.id,
                     image: item.image_url,
+                    mobileImage: item.mobile_image_url,
                     alt: `Banner Turen Indah Bangunan`
                 }));
                 setSlides(formattedSlides);
@@ -26,6 +27,16 @@ export default function Carousel() {
         };
 
         fetchSlides();
+    }, []);
+
+    // State untuk deteksi mobile
+    const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' ? window.innerWidth < 640 : false);
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth < 640);
+        };
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
     }, []);
 
     useEffect(() => {
@@ -80,7 +91,7 @@ export default function Carousel() {
                             }`}
                     >
                         <img
-                            src={slide.image}
+                            src={isMobile && slide.mobileImage ? slide.mobileImage : slide.image}
                             className="block w-full h-full object-contain bg-white"
                             alt={slide.alt}
                         />
