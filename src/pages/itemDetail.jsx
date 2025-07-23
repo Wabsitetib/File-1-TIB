@@ -29,6 +29,7 @@ export default function ItemDetail() {
             product_created_at,
             category_name,
             category_slug,
+            sector_slug,
             image_urls
           `)
           .eq('slug', productSlug)
@@ -80,14 +81,21 @@ export default function ItemDetail() {
   return (
     <div className="w-full max-w-7xl mx-auto px-4 py-8">
       <Breadcrumb
-        items={[
-          { name: 'Kategori', href: '/kategori' },
-          {
+        items={(() => {
+          const items = [];
+          if (product.sector_slug) {
+            const sectorName = product.sector_slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+            items.push({ name: 'Sektor', href: '/sektor' });
+            items.push({ name: sectorName, href: `/sektor/${product.sector_slug}` });
+          }
+          items.push({ name: 'Kategori', href: '/kategori' });
+          items.push({
             name: product.category_name || 'Kategori Tidak Diketahui',
             href: product.category_slug ? `/kategori/${product.category_slug}` : '/kategori',
-          },
-          { name: product.judul || 'Produk' },
-        ]}
+          });
+          items.push({ name: product.judul || 'Produk' });
+          return items;
+        })()}
       />
 
       <div className="mt-8">
