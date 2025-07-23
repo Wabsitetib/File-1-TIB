@@ -54,7 +54,7 @@ const MostBuyProducts = () => {
         <span className="inline-block w-10 h-10 mb-3 border-4 border-[#ff0000]/30 border-t-[#ff0000] rounded-full animate-spin"></span>
         <p className="text-gray-500 text-base font-medium">memuat...</p>
       </div>}
-      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 gap-4">
         {products.map((item) => (
           <MostBuyCard
             key={item.produk_slug}
