@@ -8,6 +8,8 @@ export default function CategoryDetail() {
     const { categorySlug } = useParams();
     const [categoryProducts, setCategoryProducts] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [sectorSlug, setSectorSlug] = useState(null);
+    const [sectorName, setSectorName] = useState('Sektor');
 
     const categoryName = categorySlug
         ? categorySlug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
@@ -25,6 +27,18 @@ export default function CategoryDetail() {
                 console.error("Error fetching products:", error);
             } else {
                 setCategoryProducts(data);
+                if (data && data.length > 0) {
+                    // Ambil sector_slug dari produk pertama dan format judul
+                    setSectorSlug(data[0].sector_slug || null);
+                    setSectorName(
+                        data[0].sector_slug
+                            ? data[0].sector_slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
+                            : 'Sektor'
+                    );
+                } else {
+                    setSectorSlug(null);
+                    setSectorName('Sektor');
+                }
             }
             setLoading(false);
         };
@@ -34,13 +48,19 @@ export default function CategoryDetail() {
         }
     }, [categorySlug]);
 
+    // Build breadcrumb items
+    const breadcrumbItems = [];
+    if (sectorSlug) {
+        breadcrumbItems.push({ name: 'Sektor', href: '/sektor' });
+        breadcrumbItems.push({ name: sectorName, href: `/sektor/${sectorSlug}` });
+    }
+    breadcrumbItems.push({ name: 'Kategori', href: '/kategori' });
+    breadcrumbItems.push({ name: categoryName, href: `/kategori/${categorySlug}` });
+
     return (
         <div className="w-full max-w-7xl mx-auto px-4 py-8">
             <Breadcrumb
-                items={[
-                    { name: "Kategori", href: "/kategori" },
-                    { name: categoryName }
-                ]}
+                items={breadcrumbItems}
             />
 
             <div className="mt-8">
