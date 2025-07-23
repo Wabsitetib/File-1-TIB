@@ -420,7 +420,7 @@ export default function Navbar() {
                                                 </svg>
                                             </div>
                                             <div>
-                                                <div className="text-[#1e40af] font-bold text-sm">Turen Indah Bangunan</div>
+                                                <div className="text-[#1e40af] font-bold text-sm">Jaya Raya</div>
                                                 <div className="text-gray-500 text-xs">{jayaRayaList.length} lokasi</div>
                                             </div>
                                         </div>
