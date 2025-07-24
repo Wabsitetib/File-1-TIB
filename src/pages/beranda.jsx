@@ -79,7 +79,17 @@ export default function Beranda() {
                         kategori.map(({ nama, gambar, slug }, index) => (
                             <div
                                 key={slug || index}
-                                className={`${index >= 6 && !showAllCategories ? 'hidden lg:block' : ''}`}
+                                className={
+                                    !showAllCategories
+                                        ? (
+                                            index >= 6 && index < 14
+                                                ? 'hidden lg:block'
+                                                : index >= 14
+                                                    ? 'hidden'
+                                                    : ''
+                                        )
+                                        : ''
+                                }
                             >
                                 <CatalogueItem
                                     title={nama}
@@ -95,15 +105,30 @@ export default function Beranda() {
                         </div>
                     )}
                 </div>
-                {!showAllCategories && kategori.length > 6 && (
-                    <div className="lg:hidden text-center mt-4">
-                        <button
-                            onClick={() => setShowAllCategories(true)}
-                            className="bg-[#ff0000] hover:bg-red-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors"
-                        >
-                            Lihat Semua Kategori
-                        </button>
-                    </div>
+                {/* Mobile: tampilkan tombol jika >6, Desktop: jika >14 */}
+                {!showAllCategories && (
+                    <>
+                        {kategori.length > 6 && kategori.length <= 14 && (
+                            <div className="lg:hidden text-center mt-4">
+                                <button
+                                    onClick={() => setShowAllCategories(true)}
+                                    className="bg-[#ff0000] hover:bg-red-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors"
+                                >
+                                    Lihat Semua Kategori
+                                </button>
+                            </div>
+                        )}
+                        {kategori.length > 14 && (
+                            <div className="hidden lg:block text-center mt-4">
+                                <button
+                                    onClick={() => setShowAllCategories(true)}
+                                    className="bg-[#ff0000] hover:bg-red-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors"
+                                >
+                                    Lihat Semua Kategori
+                                </button>
+                            </div>
+                        )}
+                    </>
                 )}
             </div>
 
