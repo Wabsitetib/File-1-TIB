@@ -246,7 +246,7 @@ export default function Navbar() {
                                     onMouseEnter={handleCategoriesMouseEnter}
                                     onMouseLeave={handleCategoriesMouseLeave}
                                 >
-                                    <div className="py-2">
+                                    <div className="py-2 max-h-64 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent">
                                         <Link to="/kategori" className="block px-4 py-3 text-gray-700 hover:bg-[#ff0000]/10 hover:text-[#ff0000] transition-colors duration-200 first:rounded-t-lg font-medium border-b border-gray-100">Lihat Semua Kategori</Link>
                                         {loadingKategori ? (
                                             <div className="col-span-full flex flex-col items-center justify-center py-8">
