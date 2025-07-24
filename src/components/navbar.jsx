@@ -337,7 +337,7 @@ export default function Navbar() {
                                 </svg>
                             </button>
                             {isMobileCategoriesOpen && (
-                                <div className="mt-2 pl-4 space-y-2">
+                                <div className="mt-2 pl-4 space-y-2 max-h-60 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent">
                                     <Link to="/kategori" className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200 font-medium">Lihat Semua Kategori</Link>
                                     {loadingKategori ? (
                                         <div className="col-span-full flex flex-col items-center justify-center py-8">
@@ -349,7 +349,7 @@ export default function Navbar() {
                                             <Link
                                                 key={kategori.slug}
                                                 to={`/kategori/${kategori.slug}`}
-                                                className="block py-2 text-gray-600 hover:text-[#ff0000] transition-colors duration-200"
+                                                className="block py-2 text-gray-500 hover:text-[#ff0000] transition-colors duration-200"
                                             >
                                                 {kategori.nama}
                                             </Link>
