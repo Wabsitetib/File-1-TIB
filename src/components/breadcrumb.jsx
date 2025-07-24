@@ -1,40 +1,59 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom';
 
 export default function Breadcrumb({ items }) {
+    // Logic to show ellipsis if breadcrumb is too long
+    let displayItems = items;
+    if (items && items.length > 4) {
+        // Show: first, ellipsis, second last, last
+        displayItems = [
+            items[0],
+            { ellipsis: true },
+            ...items.slice(items.length - 2)
+        ];
+    }
+
     return (
-        <nav className="flex" aria-label="Breadcrumb">
-            <ol className="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
-                <li className="inline-flex items-center">
-                    <Link to="/" className="inline-flex items-center text-sm font-medium text-gray-700 hover:text-[#ff0000] transition-colors">
-                        <svg className="w-3 h-3 me-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="m19.707 9.293-2-2-7-7a1 1 0 0 0-1.414 0l-7 7-2 2a1 1 0 0 0 1.414 1.414L2 10.414V18a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7.586l.293.293a1 1 0 0 0 1.414-1.414Z" />
-                        </svg>
-                        Beranda
-                    </Link>
-                </li>
-                
-                {items && items.map((item, index) => (
-                    <li key={index} aria-current={index === items.length - 1 ? "page" : undefined}>
-                        <div className="flex items-center">
-                            <svg className="rtl:rotate-180 w-3 h-3 text-gray-400 mx-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
-                                <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 9 4-4-4-4" />
+        <div className="overflow-x-auto whitespace-nowrap scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent -mx-2 px-2 mb-2">
+            <nav className="flex" aria-label="Breadcrumb">
+                <ol className="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
+                    <li className="inline-flex items-center">
+                        <Link to="/" className="inline-flex items-center text-sm font-medium text-gray-700 hover:text-[#ff0000] transition-colors">
+                            <svg className="w-3 h-3 me-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="m19.707 9.293-2-2-7-7a1 1 0 0 0-1.414 0l-7 7-2 2a1 1 0 0 0 1.414 1.414L2 10.414V18a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7.586l.293.293a1 1 0 0 0 1.414-1.414Z" />
                             </svg>
-                            {index === items.length - 1 ? (
-                                <span className="ms-1 text-sm font-medium text-[#ff0000] md:ms-2">
-                                    {item.name}
-                                </span>
-                            ) : (
-                                <Link 
-                                    to={item.href || "#"} 
-                                    className="ms-1 text-sm font-medium text-gray-700 hover:text-[#ff0000] md:ms-2 transition-colors"
-                                >
-                                    {item.name}
-                                </Link>
-                            )}
-                        </div>
+                            Beranda
+                        </Link>
                     </li>
-                ))}
-            </ol>
-        </nav>
-    )
+                    {displayItems && displayItems.map((item, index) => (
+                        item.ellipsis ? (
+                            <li key={index} className="flex items-center">
+                                <span className="mx-2 text-gray-400">...</span>
+                            </li>
+                        ) : (
+                            <li key={index} aria-current={index === displayItems.length - 1 ? "page" : undefined}>
+                                <div className="flex items-center">
+                                    <svg className="rtl:rotate-180 w-3 h-3 text-gray-400 mx-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                                        <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 9 4-4-4-4" />
+                                    </svg>
+                                    {index === displayItems.length - 1 ? (
+                                        <span className="ms-1 text-sm font-medium text-[#ff0000] md:ms-2">
+                                            {item.name}
+                                        </span>
+                                    ) : (
+                                        <Link 
+                                            to={item.href || "#"} 
+                                            className="ms-1 text-sm font-medium text-gray-700 hover:text-[#ff0000] md:ms-2 transition-colors"
+                                        >
+                                            {item.name}
+                                        </Link>
+                                    )}
+                                </div>
+                            </li>
+                        )
+                    ))}
+                </ol>
+            </nav>
+        </div>
+    );
 }
+// ...existing code...
