@@ -10,7 +10,7 @@ export default function Partner() {
             setLoading(true);
             const { data, error } = await supabase
                 .from('partner_banner')
-                .select('id, nama, url')
+                .select('id, nama, url, mobile_url')
                 .order('created_at', { ascending: false })
                 .limit(1);
             if (!error && data && data.length > 0) {
@@ -21,6 +21,15 @@ export default function Partner() {
             setLoading(false);
         }
         fetchBanner();
+    }, []);
+
+    const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' ? window.innerWidth < 640 : false);
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth < 640);
+        };
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
     }, []);
 
     if (loading) {
@@ -38,7 +47,7 @@ export default function Partner() {
             <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4 text-center my-4">Mitra Kami</h2>
             <div className="relative h-56 sm:h-64 md:h-88 overflow-hidden rounded-xl">
                 <img
-                    src={banner.url}
+                    src={isMobile && banner.mobile_url ? banner.mobile_url : banner.url}
                     alt={banner.nama || 'Banner Partner'}
                     className="w-full h-auto object-cover"
                 />
