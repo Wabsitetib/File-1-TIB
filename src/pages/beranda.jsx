@@ -5,6 +5,8 @@ import SectorItem from "../components/sectorItem";
 import FeaturedSection from "../components/featuredSection";
 import MostBuyProducts from "../components/mostBuySection";
 import NewestProduct from "../components/newestProduct";
+import LastVisitedSection from "../components/lastVisitedSection";
+
 import { supabase } from '../lib/supabaseClient';
 export default function Beranda() {
     const [kategori, setKategori] = useState([]);
@@ -170,7 +172,7 @@ export default function Beranda() {
                     </div>
                 )}
             </div>
-            
+            <LastVisitedSection />
         </main>
     );
 }

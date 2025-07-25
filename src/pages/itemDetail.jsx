@@ -45,6 +45,27 @@ export default function ItemDetail() {
         console.log('Product data:', data);
         console.log('image_urls:', data.image_urls);
         setProduct(data);
+        // Simpan ke localStorage sebagai last visited
+        try {
+          const existing = JSON.parse(localStorage.getItem('lastVisitedProducts') || '[]');
+          // Hapus jika sudah ada produk dengan slug yang sama
+          const filtered = existing.filter(item => item.slug !== data.slug);
+          // Tambahkan produk baru di depan
+          const updated = [
+            {
+              slug: data.slug,
+              judul: data.judul,
+              image: Array.isArray(data.image_urls) && data.image_urls.length > 0 ? data.image_urls[0] : null,
+              harga: data.harga,
+              category_name: data.category_name,
+              category_slug: data.category_slug
+            },
+            ...filtered
+          ].slice(0, 9); // Maksimal 5 produk terakhir
+          localStorage.setItem('lastVisitedProducts', JSON.stringify(updated));
+        } catch (e) {
+          // ignore localStorage errors
+        }
         // Pastikan image_urls adalah array, jika null set ke array kosong
         const images = Array.isArray(data.image_urls) ? data.image_urls : [];
         setMainImage(images.length > 0 ? images[0] : null);
