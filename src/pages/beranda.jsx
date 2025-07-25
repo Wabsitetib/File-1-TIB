@@ -142,7 +142,7 @@ export default function Beranda() {
 
             <div className="w-full max-w-7xl mx-auto my-8">
                 <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Kategori Sektor</h2>
-                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-2 md:gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-2 md:gap-4">
                     {sektorKategori.length > 0 ? (
                         sektorKategori.map(({ nama, gambar, slug }, index) => (
                             <div
