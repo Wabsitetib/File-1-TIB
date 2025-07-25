@@ -45,7 +45,7 @@ export default function Partner() {
     return (
         <section className='mb-8'>
             <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4 text-center my-4">Mitra Kami</h2>
-            <div className="relative h-56 sm:h-64 md:h-88 overflow-hidden rounded-xl flex items-center justify-center bg-white">
+            <div className="relative h-76 sm:h-64 md:h-88 overflow-hidden rounded-xl flex items-center justify-center bg-white">
                 <img
                     src={isMobile && banner.mobile_url ? banner.mobile_url : banner.url}
                     alt={banner.nama || 'Banner Partner'}
