@@ -175,8 +175,8 @@ export default function Beranda() {
                 )}
             </div>
             <ReviewSection />
-            <LastVisitedSection />
             <Partner />
+            <LastVisitedSection />
 
         </main>
     );
