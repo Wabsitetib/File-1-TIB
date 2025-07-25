@@ -7,6 +7,7 @@ import MostBuyProducts from "../components/mostBuySection";
 import NewestProduct from "../components/newestProduct";
 import LastVisitedSection from "../components/lastVisitedSection";
 import ReviewSection from "../components/reviewSection";
+import Partner from "../components/partner";
 
 import { supabase } from '../lib/supabaseClient';
 export default function Beranda() {
@@ -175,6 +176,8 @@ export default function Beranda() {
             </div>
             <ReviewSection />
             <LastVisitedSection />
+            <Partner />
+
         </main>
     );
 }
