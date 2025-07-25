@@ -87,12 +87,12 @@ export default function Carousel() {
                 {slides.map((slide, index) => (
                     <div
                         key={slide.id}
-                        className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${index === currentSlide ? 'opacity-100' : 'opacity-0'
-                            }`}
+                        className={`absolute inset-0 min-h-full transition-opacity duration-700 ease-in-out ${index === currentSlide ? 'opacity-100' : 'opacity-0'}`}
+                        style={isMobile ? { backgroundColor: '#ff0000' } : {}}
                     >
                         <img
                             src={isMobile && slide.mobileImage ? slide.mobileImage : slide.image}
-                            className="block w-full h-full object-contain bg-white"
+                            className="block w-full h-full object-contain"
                             alt={slide.alt}
                         />
                     </div>
