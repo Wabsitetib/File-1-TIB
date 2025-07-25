@@ -31,15 +31,16 @@ export default function Partner() {
     }
 
     return (
-        <div className="w-full flex flex-col items-center py-8">
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4">Mitra Kami</h2>
-            <div className="w-full max-w-4xl rounded-xl overflow-hidden shadow-lg">
+        <section >
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4 text-center">Mitra Kami</h2>
+            <div className="relative h-56 sm:h-64 md:h-88 overflow-hidden rounded-xl">
                 <img
                     src={banner.url}
                     alt={banner.nama || 'Banner Partner'}
                     className="w-full h-auto object-cover"
                 />
             </div>
-        </div>
+
+        </section>
     );
 }
