@@ -34,8 +34,8 @@ export default function Partner() {
     }
 
     return (
-        <section >
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4 text-center">Mitra Kami</h2>
+        <section className='mb-8'>
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-4 text-center my-4">Mitra Kami</h2>
             <div className="relative h-56 sm:h-64 md:h-88 overflow-hidden rounded-xl">
                 <img
                     src={banner.url}
@@ -43,7 +43,6 @@ export default function Partner() {
                     className="w-full h-auto object-cover"
                 />
             </div>
-
         </section>
     );
 }
