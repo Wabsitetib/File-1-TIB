@@ -1,6 +1,6 @@
 const StickyWAButton = () => {
   return (
-<div className="fixed bottom-7 right-7 z-10">
+<div className="fixed bottom-7 right-7 md:right-21 md:bottom-21 z-10">
       <a
         href="https://wa.me/6281252462983?text=Halo%20Turen%20Indah%20Bangunan%2C%20saya%20ingin%20bertanya%20tentang%20produk%20anda"
         target="_blank"
