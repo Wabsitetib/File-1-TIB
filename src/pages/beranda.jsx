@@ -9,7 +9,7 @@ import LastVisitedSection from "../components/lastVisitedSection";
 import ReviewSection from "../components/reviewSection";
 import Partner from "../components/partner";
 import ConsultationSection from "../components/consultationSection";
-
+import StickyWAButton from "../components/stickyWAButton";
 
 import { supabase } from '../lib/supabaseClient';
 export default function Beranda() {
@@ -180,7 +180,7 @@ export default function Beranda() {
             <Partner />
             <ConsultationSection />
             <LastVisitedSection />
-
+            <StickyWAButton />
         </main>
     );
 }

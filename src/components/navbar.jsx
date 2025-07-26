@@ -200,7 +200,7 @@ export default function Navbar() {
     };
 
     return (
-        <header className="bg-white shadow-lg sticky top-0 z-50">
+        <header className="bg-white shadow-lg sticky top-0 z-40">
             <nav className="bg-white border-b border-gray-100 shadow-sm ">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex items-center justify-between h-16 lg:h-20">
@@ -241,7 +241,7 @@ export default function Navbar() {
                                 </button>
 
                                 <div
-                                    className={`absolute top-full left-0 mt-1 w-56 bg-white rounded-lg shadow-xl border border-gray-200 z-50 transition-all duration-300 transform origin-top ${isCategoriesOpen ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
+                                    className={`absolute top-full left-0 mt-1 w-56 bg-white rounded-lg shadow-xl border border-gray-200 z-40 transition-all duration-300 transform origin-top ${isCategoriesOpen ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
                                         }`}
                                     onMouseEnter={handleCategoriesMouseEnter}
                                     onMouseLeave={handleCategoriesMouseLeave}
@@ -493,7 +493,7 @@ export default function Navbar() {
 
                                     </button>
 
-                                    <div className={`absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-[90vw] max-w-[900px] bg-white rounded-xl shadow-2xl border border-gray-100 z-50 transition-all duration-300 origin-top ${isLocationOpen ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
+                                    <div className={`absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-[90vw] max-w-[900px] bg-white rounded-xl shadow-2xl border border-gray-100 z-40 transition-all duration-300 origin-top ${isLocationOpen ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
                                         }`}
                                         onMouseEnter={handleLocationMouseEnter}
                                         onMouseLeave={handleLocationMouseLeave}
