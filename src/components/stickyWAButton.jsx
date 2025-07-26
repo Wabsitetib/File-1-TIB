@@ -1,15 +1,15 @@
 const StickyWAButton = () => {
   return (
-<div className="fixed bottom-4 right-4 z-10">
+<div className="fixed bottom-7 right-7 z-10">
       <a
         href="https://wa.me/6281252462983?text=Halo%20Turen%20Indah%20Bangunan%2C%20saya%20ingin%20bertanya%20tentang%20produk%20anda"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Hubungi kami melalui WhatsApp"
-        className="bg-green-500 text-white p-3 md:p-4 rounded-full shadow-lg hover:bg-green-600 transition flex items-center justify-center"
+        className="bg-green-500 text-white p-6 md:p-4 rounded-full shadow-lg hover:bg-green-600 transition flex items-center justify-center"
       >
         <svg
-          className="w-6 h-6 md:w-7 md:h-7"
+          className="w-8 h-8 md:w-7 md:h-7"
           aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
