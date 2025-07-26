@@ -9,7 +9,7 @@ export default function CardProduct({
     label = 'Diskon'
 }) {
     return (
-        <div className="w-full max-w-3xs bg-white border border-gray-200 rounded-lg shadow-lg hover:shadow-xl hover:scale-105 hover:-translate-y-1 transition-all duration-300 m-4 flex flex-col justify-between">
+        <div className="w-full max-w-3xs bg-white/80 border border-gray-200 rounded-lg shadow-lg hover:shadow-xl hover:scale-105 hover:-translate-y-1 transition-all duration-300 m-4 flex flex-col justify-between">
             {label && (
                 <span className="bg-[#ff0000] text-white text-xs font-bold uppercase mt-4 ml-4 px-2 rounded-full w-fit max-w-xs truncate">
                     {label}
