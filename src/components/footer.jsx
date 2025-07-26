@@ -19,7 +19,7 @@ export default function Footer() {
             try {
                 const { data, error } = await supabase
                     .from('kontak')
-                    .select('nomor_telepon, email, link_wa')
+                    .select('nomor_telepon, email, link_wa, instagram')
                     .limit(1)
                     .single();
                 if (error) {
@@ -28,7 +28,8 @@ export default function Footer() {
                     setKontakData({
                         nomor_telepon: data?.nomor_telepon || '',
                         email: data?.email || '',
-                        link_wa: data?.link_wa || ''
+                        link_wa: data?.link_wa || '',
+                        instagram: data?.instagram || ''
                     });
                 }
             } catch (err) {
@@ -173,7 +174,7 @@ export default function Footer() {
                                 <div className="space-y-2">
                                     {kontakData.nomor_telepon && (
                                         <div className="flex items-center space-x-2 text-sm">
-                                            <span className="w-4 h-4 bg-[#ff0000] rounded-full flex items-center justify-center text-white text-xs">📱</span>
+                                            <span className="w-4 h-4 bg-[#ff0000] rounded-full flex items-center justify-center text-white text-xs">📞</span>
                                             <span>{kontakData.nomor_telepon}</span>
                                         </div>
                                     )}
@@ -181,6 +182,26 @@ export default function Footer() {
                                         <div className="flex items-center space-x-2 text-sm">
                                             <span className="w-4 h-4 bg-[#ff0000] rounded-full flex items-center justify-center text-white text-xs">✉️</span>
                                             <span>{kontakData.email}</span>
+                                        </div>
+                                    )}
+                                    {kontakData.instagram && (
+                                        <div className="flex items-center space-x-2 text-sm">
+                                            <span className="w-4 h-4 bg-[#ff0000] rounded-full flex items-center justify-center text-white text-xs">📱</span>
+                                            <a
+                                                href={kontakData.instagram}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="text-gray-500 hover:text-[#ff0000] transition-colors"
+                                            >
+                                                {(() => {
+                                                    try {
+                                                        const match = kontakData.instagram.match(/(?:instagram.com\/?)([A-Za-z0-9_.]+)/i);
+                                                        return match && match[1] ? match[1].replace(/\/$/, '') : kontakData.instagram;
+                                                    } catch {
+                                                        return kontakData.instagram;
+                                                    }
+                                                })()}
+                                            </a>
                                         </div>
                                     )}
                                 </div>
