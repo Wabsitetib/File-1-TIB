@@ -30,7 +30,7 @@ export default function CatalogueItem({ title, iconSrc, onClick, className = "",
     return (
         <Link 
             to={`/kategori/${slug}`}
-            className={`flex flex-col items-center justify-center p-4 bg-white hover:bg-gray-50 rounded-lg border border-gray-200 hover:border-[#ff0000]/30 hover:scale-105 hover:-translate-y-1 transition-all duration-300 cursor-pointer group aspect-square ${className}`}
+            className={`flex flex-col items-center justify-center p-2 bg-white hover:bg-gray-50 rounded-lg border border-gray-200 hover:border-[#ff0000]/30 hover:scale-105 hover:-translate-y-1 transition-all duration-300 cursor-pointer group aspect-square ${className}`}
         >
             <div className="w-16 h-16 mb-3 flex items-center justify-center bg-gray-100 rounded-full group-hover:bg-[#ff0000]/10 transition-colors duration-300">
                 <img 
