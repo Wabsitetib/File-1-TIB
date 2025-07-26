@@ -191,7 +191,7 @@ export default function Footer() {
                                                 href={kontakData.instagram}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="text-gray-500 hover:text-[#ff0000] transition-colors"
+                                                className="hover:text-[#ff0000] transition-colors"
                                             >
                                                 {(() => {
                                                     try {
