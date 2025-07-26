@@ -40,7 +40,7 @@ export default function ConsultationSection() {
                         <h2 className="text-white text-lg sm:text-xl md:text-3xl lg:text-4xl font-bold mb-2 drop-shadow text-center md:text-center">
                             Segera hubungi kami untuk solusi terbaik Anda.
                         </h2>
-                        <p className="text-white text-xs sm:text-sm md:text-base drop-shadow mt-2 text-right md:text-center">
+                        <p className="text-white text-xs sm:text-sm md:text-base drop-shadow mt-2 text-center ml-6 md:ml-0">
                             Memberikan yang terbaik untuk Anda adalah tugas kami.
                         </p>
                         <div className="mt-4 flex justify-center md:justify-center w-full">
