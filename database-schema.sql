@@ -150,6 +150,7 @@ CREATE TABLE
         id UUID PRIMARY KEY DEFAULT uuid_generate_v4 (),
         judul TEXT NOT NULL,
         url TEXT NOT NULL,
+        mobile_image_url TEXT,
         created_at TIMESTAMP DEFAULT NOW ()
     );
 

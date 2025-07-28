@@ -56,13 +56,13 @@ export default function ConsultationSection() {
                         <p className="text-[#ff0000] text-[10px] xs:text-xs sm:text-sm md:text-xs drop-shadow mt-2 text-center">
                             Memberikan yang terbaik untuk Anda adalah tugas kami.
                         </p>
-                        <div className="mt-3 xs:mt-4 sm:mt-4 flex justify-center w-full">
+                        <div className="mt-3 xs:mt-4 sm:mt-4 flex justify-center w-full ">
                             <a
                                 href="https://wa.me/+6281252462983?text=Halo%20Turen%20Indah%20Bangunan%2C%20saya%20ingin%20bertanya%20tentang%20produk%20anda"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Hubungi kami melalui WhatsApp"
-                                className="inline-block px-3 xs:px-4 py-1.5 xs:py-2 rounded-lg bg-[#cc0000] hover:bg-[#ff0000] text-white font-semibold text-sm xs:text-base shadow transition-colors duration-200"
+                                className="inline-block px-1 xs:px-4 py-1 xs:py-2 lg:px-3 lg:py-1.5  rounded-lg bg-[#cc0000] hover:bg-[#ff0000] text-white font-semibold text-xs lg:text-sm xs:text-base shadow transition-colors duration-200"
                             >
                                 Hubungi via WhatsApp
                             </a>
