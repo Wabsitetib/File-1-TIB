@@ -75,7 +75,7 @@ export default function CategoryDetail() {
                         <p className="text-gray-600 mt-2">Menampilkan {categoryProducts.length} produk dalam kategori {categoryName}</p>
 
                         {categoryProducts.length > 0 ? (
-                            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                            <div className="mt-8 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-6">
                                 {categoryProducts.map(product => (
                                     <CatalogueVariant
                                         key={product.product_id}

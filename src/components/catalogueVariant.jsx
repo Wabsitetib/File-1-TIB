@@ -9,7 +9,7 @@ export default function CatalogueVariant({ variant, categorySlug }) {
                 <img 
                     src={variant.primary_image || "https://via.placeholder.com/300x200/cccccc/666666?text=Product"} 
                     alt={variant.product_name || "Product Image"} 
-                    className="w-full h-66 object-cover group-hover:scale-105 transition-transform duration-300" 
+                    className="w-full h-36 lg:h-66 object-cover group-hover:scale-105 transition-transform duration-300" 
                 />
                 {variant.product_created_at && isBaru(variant.product_created_at) && (
                     <span className="absolute top-2 left-2 bg-[#ff0000] text-white text-xs px-2 py-1 rounded-full">
@@ -17,13 +17,13 @@ export default function CatalogueVariant({ variant, categorySlug }) {
                     </span>
                 )}
             </div>
-            <h2 className="text-xl font-semibold text-gray-800 group-hover:text-[#ff0000] transition-colors duration-300 mb-2">
+            <h2 className="text-md lg:text-xl lg:font-bold font-semibold text-gray-800 group-hover:text-[#ff0000] transition-colors duration-300 ">
                 {variant.product_name || "Nama Produk"}
             </h2>
-            <p className="text-gray-600 text-sm line-clamp-2 mb-3">
+            <div className="mt-auto flex flex-col gap-1">
+            <p className="text-gray-600 text-xs lg:text-sm line-clamp-2">
                 {variant.product_description || "Deskripsi produk akan ditampilkan di sini"}
             </p>
-            <div className="mt-auto flex flex-col gap-2">
                 {variant.product_price && (
                     <p className="text-lg font-bold text-[#ff0000]">
                         Rp{Number(variant.product_price).toLocaleString("id-ID")}
@@ -34,7 +34,7 @@ export default function CatalogueVariant({ variant, categorySlug }) {
                 </span>
                 <Link 
                     to={detailUrl}
-                    className="w-full bg-[#ff0000] hover:bg-red-700 text-white text-center py-2 px-4 rounded-lg transition-colors duration-300 font-medium inline-block "
+                    className="w-full bg-[#ff0000] hover:bg-red-700 text-white text-center py-2 px-4 rounded-lg transition-colors duration-300 font-medium inline-block mt-2"
                 >
                     Lihat Detail
                 </Link>
